@@ -4,7 +4,7 @@ export class AuthenticationService {
     constructor() {
 
     }
-    sginup = (req: Request, res: Response, next: NextFunction) => {
+    sginup(){
         console.log({
             this: this
         })

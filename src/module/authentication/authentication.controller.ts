@@ -13,14 +13,13 @@ authenticationRouter.get("/health",
 
     })
 
-// authenticationRouter.get("/signup",
-//     async (req: Request, res: Response, next: NextFunction) => {
-//         let data = authenticationService.sginup()
-//         res.status(200).json({
-//             data: data
-//         })
-//     })
+authenticationRouter.get("/signup",
+    async (req: Request, res: Response, next: NextFunction) => {
+        let data = authenticationService.sginup()
+        res.status(200).json({
+            data: data
+        })
+    })
 
-    authenticationRouter.get("/signup",authenticationService.sginup)
 
     
