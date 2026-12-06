@@ -2,9 +2,9 @@
   "name": "social-media",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "disk/main.js",
   "scripts": {
-    "dev": "concurrently -k -n TS,NODE -c blue,green \"tsc -w\" \"node --watch dist/index.js\"",
+    "dev": "concurrently -k -n TS,NODE -c blue,green \"tsc -w\" \"node --watch dist/main.js\"",
    "build": "tsc",
    "start": "node dist/index.js"
 

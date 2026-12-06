@@ -1,2 +1,6 @@
+import app from "./server";
 
-console.log("hghfghgfhgf")
+
+app.listen(3000,()=>{
+    console.info("Server running on port :: 3000")
+})
