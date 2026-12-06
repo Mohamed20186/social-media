@@ -38,9 +38,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const routers = __importStar(require("./module/index"));
+const common_1 = require("./common");
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
 app.get("/health", (req, res, next) => {
+    throw new common_1.AppException("not found", 500, {});
     res.status(200).json({
         status: 200,
         success: "true",
@@ -48,5 +50,6 @@ app.get("/health", (req, res, next) => {
     });
 });
 app.use("/auth", routers.authenticationRouter);
+app.use(common_1.errorHandlerMiddleware);
 exports.default = app;
 //# sourceMappingURL=server.js.map
