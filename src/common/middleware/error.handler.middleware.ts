@@ -8,8 +8,9 @@ export const errorHandlerMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
+  const key = err.message || "errors:intrnal_server_error"
   res.status(err.statusCode || 500).json({
-    message: err.message || "Internal Server Error",
+    message: req.t(key),
     ...(process.env.NODE_ENV !== "production"
       ? { stack: err.stack }
       : {}),

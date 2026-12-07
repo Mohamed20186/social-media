@@ -18,35 +18,35 @@ export class AppException extends Error {
 
 // 400
 export class BadRequestException extends AppException {
-  constructor(message = "Bad Request", options?: ErrorOptions) {
+  constructor(message = "errors:bad_request", options?: ErrorOptions) {
     super(message, 400, options);
   }
 }
 
 // 401
 export class UnauthorizedException extends AppException {
-  constructor(message = "Unauthorized", options?: ErrorOptions) {
+  constructor(message = "errors:unauthorized", options?: ErrorOptions) {
     super(message, 401, options);
   }
 }
 
 // 403
 export class ForbiddenException extends AppException {
-  constructor(message = "Forbidden", options?: ErrorOptions) {
+  constructor(message = " errors:forbidden", options?: ErrorOptions) {
     super(message, 403, options);
   }
 }
 
 // 404
 export class NotFoundException extends AppException {
-  constructor(message = "Not Found", options?: ErrorOptions) {
+  constructor(message = "errors:not_found", options?: ErrorOptions) {
     super(message, 404, options);
   }
 }
 
 // 409
 export class ConflictException extends AppException {
-  constructor(message = "Conflict", options?: ErrorOptions) {
+  constructor(message = "errors:conflict", options?: ErrorOptions) {
     super(message, 409, options);
   }
 }
@@ -54,7 +54,7 @@ export class ConflictException extends AppException {
 // 422
 export class UnprocessableEntityException extends AppException {
   constructor(
-    message = "Unprocessable Entity",
+    message = "errors:validation_failed",
     options?: ErrorOptions
   ) {
     super(message, 422, options);
@@ -64,7 +64,7 @@ export class UnprocessableEntityException extends AppException {
 // 500
 export class InternalServerErrorException extends AppException {
   constructor(
-    message = "Internal Server Error",
+    message = "errors:internal_server_error",
     options?: ErrorOptions
   ) {
     super(message, 500, options);
