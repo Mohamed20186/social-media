@@ -39,10 +39,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const routers = __importStar(require("./module/index"));
 const common_1 = require("./common");
+const language_middleware_1 = require("./common/middleware/language.middleware");
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
+app.use(language_middleware_1.languageMiddleware);
 app.get("/health", (req, res, next) => {
-    throw new common_1.AppException("not found", 500, {});
+    throw new common_1.AppException("errors:not_found", 500, {});
     res.status(200).json({
         status: 200,
         success: "true",
