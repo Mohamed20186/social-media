@@ -1,0 +1,13 @@
+{
+  "profile_fetched": "Profile fetched",
+  "profile_updated": "Profile updated",
+  "avatar_updated": "Profile picture updated",
+  "cover_updated": "Cover picture updated",
+  "user_not_found": "User not found",
+  "account_deleted": "Account deleted",
+  "account_deactivated": "Account deactivated",
+  "bio_too_long": "Bio must be at most {max} characters",
+  "userName_taken": "This user name is already taken",
+  "block_success": "User blocked",
+  "unblock_success": "User unblocked"
+}

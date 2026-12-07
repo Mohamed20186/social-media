@@ -1,0 +1,13 @@
+{
+  "profile_fetched": "تم جلب البروفايل",
+  "profile_updated": "تم تحديث البروفايل",
+  "avatar_updated": "تم تحديث الصورة",
+  "cover_updated": "تم تحديث صورة الغلاف",
+  "user_not_found": "المستخدم غير موجود",
+  "account_deleted": "تم حذف الحساب",
+  "account_deactivated": "تم تعطيل الحساب",
+  "bio_too_long": "النبذة لازم ميزيدش عن {max} حرف",
+  "userName_taken": "الاسم ده محجوز بالفعل",
+  "block_success": "تم حظر المستخدم",
+  "unblock_success": "تم إلغاء الحظر"
+}

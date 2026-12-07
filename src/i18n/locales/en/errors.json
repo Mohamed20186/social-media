@@ -1,0 +1,17 @@
+{
+  "internal_server_error": "Internal server error",
+  "route_not_found": "Route not found",
+  "unauthorized": "You are not authorized",
+  "forbidden": "You are not allowed to do this",
+  "not_found": "Not found",
+  "conflict": "This already exists",
+  "validation_failed": "Validation failed",
+  "bad_request": "Bad request",
+  "too_many_requests": "Too many requests, try again later",
+  "payload_too_large": "Request is too large",
+  "unsupported_media_type": "Unsupported file type",
+  "service_unavailable": "Service is unavailable, try again later",
+  "database_error": "Database error",
+  "invalid_token": "Invalid token",
+  "token_expired": "Token has expired"
+}

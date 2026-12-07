@@ -1,0 +1,11 @@
+{
+  "success": "تم",
+  "created": "تم الإنشاء",
+  "updated": "تم التحديث",
+  "deleted": "تم الحذف",
+  "welcome": "أهلاً بيك",
+  "unsupported_language": "اللغة غير مدعومة، هيرجع للإنجليزي",
+  "no_data": "مفيش بيانات",
+  "loading": "جاري التحميل",
+  "something_went_wrong": "حصلت مشكلة"
+}

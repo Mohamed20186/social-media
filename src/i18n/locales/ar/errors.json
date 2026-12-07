@@ -1,0 +1,17 @@
+{
+  "internal_server_error": "خطأ في السيرفر",
+  "route_not_found": "المسار غير موجود",
+  "unauthorized": "مش مسموح لك تدخل",
+  "forbidden": "مش مسموح لك تعمل ده",
+  "not_found": "غير موجود",
+  "conflict": "ده موجود بالفعل",
+  "validation_failed": "البيانات مش صحيحة",
+  "bad_request": "طلب غير صحيح",
+  "too_many_requests": "طلبات كتير، جرب تاني بعد شوية",
+  "payload_too_large": "الطلب كبير أوي",
+  "unsupported_media_type": "نوع الملف غير مدعوم",
+  "service_unavailable": "الخدمة مش متاحة دلوقتي، جرب تاني",
+  "database_error": "خطأ في قاعدة البيانات",
+  "invalid_token": "التوكن غير صحيح",
+  "token_expired": "التوكن انتهت صلاحيته"
+}

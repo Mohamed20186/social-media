@@ -1,0 +1,9 @@
+{
+  "sent": "Message sent",
+  "fetched": "Messages fetched",
+  "conversation_fetched": "Conversation fetched",
+  "not_found": "Message not found",
+  "cannot_message_self": "You cannot message yourself",
+  "chat_not_found": "Chat not found",
+  "message_too_long": "Message must be at most {max} characters"
+}
