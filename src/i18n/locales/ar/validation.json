@@ -1,0 +1,18 @@
+{
+  "required": "الحقل ده مطلوب",
+  "invalid_type": "القيمة غير صحيحة",
+  "email_invalid": "الإيميل غير صحيح",
+  "password_short": "الباسورد لازم {min} حروف على الأقل",
+  "userName_short": "الاسم لازم {min} حروف على الأقل",
+  "passwords_mismatch": "الباسوردين مش متطابقين",
+  "invalid_object_id": "الـ id غير صحيح",
+  "invalid_date": "التاريخ غير صحيح",
+  "string_too_short": "لازم {min} حروف على الأقل",
+  "string_too_long": "لازم ميزيدش عن {max} حرف",
+  "number_invalid": "لازم يكون رقم",
+  "array_min": "لازم يكون فيه {min} عناصر على الأقل",
+  "array_max": "لازم ميزيدش عن {max} عنصر",
+  "url_invalid": "اللينك غير صحيح",
+  "phone_invalid": "رقم التليفون غير صحيح",
+  "enum_invalid": "القيمة مش من الخيارات المتاحة"
+}

@@ -1,0 +1,18 @@
+{
+  "created": "Post created",
+  "updated": "Post updated",
+  "deleted": "Post deleted",
+  "fetched": "Post fetched",
+  "list_fetched": "Posts fetched",
+  "not_found": "Post not found",
+  "not_owner": "You are not the owner of this post",
+  "content_required": "Post content is required",
+  "content_too_long": "Post must be at most {max} characters",
+  "media_required": "Media is required",
+  "post_private": "This post is private",
+  "liked": "Post liked",
+  "unliked": "Like removed",
+  "saved": "Post saved",
+  "unsaved": "Post removed from saved",
+  "shared": "Post shared"
+}

@@ -1,0 +1,11 @@
+{
+  "success": "Done",
+  "created": "Created successfully",
+  "updated": "Updated successfully",
+  "deleted": "Deleted successfully",
+  "welcome": "Welcome",
+  "unsupported_language": "Unsupported language, falling back to English",
+  "no_data": "No data found",
+  "loading": "Loading",
+  "something_went_wrong": "Something went wrong"
+}

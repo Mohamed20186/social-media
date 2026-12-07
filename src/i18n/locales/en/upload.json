@@ -1,0 +1,8 @@
+{
+  "uploaded": "File uploaded",
+  "deleted": "File deleted",
+  "invalid_type": "File type is not supported",
+  "too_large": "File is too large, maximum {size}",
+  "no_file": "No file was uploaded",
+  "upload_failed": "Upload failed"
+}

@@ -1,0 +1,18 @@
+{
+  "required": "This field is required",
+  "invalid_type": "Invalid value",
+  "email_invalid": "Email is not valid",
+  "password_short": "Password must be at least {min} characters",
+  "userName_short": "User name must be at least {min} characters",
+  "passwords_mismatch": "Passwords do not match",
+  "invalid_object_id": "Invalid id",
+  "invalid_date": "Invalid date",
+  "string_too_short": "Must be at least {min} characters",
+  "string_too_long": "Must be at most {max} characters",
+  "number_invalid": "Must be a number",
+  "array_min": "Must have at least {min} items",
+  "array_max": "Must have at most {max} items",
+  "url_invalid": "Invalid URL",
+  "phone_invalid": "Invalid phone number",
+  "enum_invalid": "Invalid option"
+}

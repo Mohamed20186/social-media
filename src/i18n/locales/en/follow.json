@@ -1,0 +1,9 @@
+{
+  "follow_success": "Followed successfully",
+  "unfollow_success": "Unfollowed successfully",
+  "already_following": "You already follow this user",
+  "not_following": "You do not follow this user",
+  "followers_list": "Followers fetched",
+  "following_list": "Following fetched",
+  "cannot_follow_self": "You cannot follow yourself"
+}

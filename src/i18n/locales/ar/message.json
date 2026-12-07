@@ -1,0 +1,9 @@
+{
+  "sent": "تم إرسال الرسالة",
+  "fetched": "تم جلب الرسائل",
+  "conversation_fetched": "تم جلب المحادثة",
+  "not_found": "الرسالة غير موجودة",
+  "cannot_message_self": "مش ممكن تبعت رسالة لنفسك",
+  "chat_not_found": "المحادثة غير موجودة",
+  "message_too_long": "الرسالة لازم ميزيدش عن {max} حرف"
+}

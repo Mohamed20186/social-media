@@ -1,0 +1,9 @@
+{
+  "follow_success": "تم المتابعة",
+  "unfollow_success": "تم إلغاء المتابعة",
+  "already_following": "إنت متابع المستخدم ده بالفعل",
+  "not_following": "إنت مش متابع المستخدم ده",
+  "followers_list": "تم جلب المتابعين",
+  "following_list": "تم جلب المتابَعين",
+  "cannot_follow_self": "مش ممكن تتابع نفسك"
+}

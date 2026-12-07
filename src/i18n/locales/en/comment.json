@@ -1,0 +1,11 @@
+{
+  "created": "Comment added",
+  "updated": "Comment updated",
+  "deleted": "Comment deleted",
+  "fetched": "Comments fetched",
+  "not_found": "Comment not found",
+  "not_owner": "You are not the owner of this comment",
+  "reply_created": "Reply added",
+  "reply_not_found": "Reply not found",
+  "comment_too_long": "Comment must be at most {max} characters"
+}
