@@ -13,9 +13,9 @@ authenticationRouter.get("/health",responseFormatterMiddeware((req: Request, res
 
     }))
 
-authenticationRouter.get("/signup",
+authenticationRouter.post("/signup",
      responseFormatterMiddeware ((req: Request, res: Response, next: NextFunction) => {
-        let data = authenticationService.sginup()
+        let data = authenticationService.sginup(req.body.data)
         
     })) 
 
