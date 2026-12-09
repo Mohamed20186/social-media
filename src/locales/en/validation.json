@@ -14,5 +14,18 @@
   "array_max": "Must have at most {max} items",
   "url_invalid": "Invalid URL",
   "phone_invalid": "Invalid phone number",
-  "enum_invalid": "Invalid option"
+  "enum_invalid": "Invalid option",
+  "string": "Invalid value",
+  "passwordMin": "Password must be at least {{min}} characters",
+  "passwordUppercase": "Password must contain an uppercase letter",
+  "passwordLowercase": "Password must contain a lowercase letter",
+  "passwordNumber": "Password must contain a number",
+  "passwordSpecial": "Password must contain a special character",
+  "firstNameMin": "First name must be at least {{min}} characters",
+  "firstNameMax": "First name must be at most {{max}} characters",
+  "lastNameMin": "Last name must be at least {{min}} characters",
+  "lastNameMax": "Last name must be at most {{max}} characters",
+  "invalidPhone": "Enter a valid Egyptian mobile number",
+  "emailInvalid": "Enter a valid email address"
+
 }
