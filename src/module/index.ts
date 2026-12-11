@@ -1,2 +1,1 @@
-export { authenticationRouter } from "./authentication/authentication.controller";
-
+export * from "./authentication";
