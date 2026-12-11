@@ -38,8 +38,8 @@ type RequestWithFiles = Request & {
   file?: unknown;
 };
 
-export const validation = <S extends z.ZodType>(
-  schemaFactory: (t: Translator) => S,
+export const validationMiddleware = <S extends z.ZodType>(
+  schemaFactory: (t: Translator) => S
 ): RequestHandler => {
   return (req: Request, res: Response, next: NextFunction): void => {
     const language =
