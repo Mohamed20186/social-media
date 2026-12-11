@@ -4,7 +4,7 @@
   "description": "",
   "main": "disk/main.js",
   "scripts": {
-    "dev": "concurrently -k -n TS,NODE -c blue,green \"tsc -w\" \"node --watch dist/main.js\"",
+    "dev": "concurrently -k -n TS,NODE -c blue,green \"tsc -w\" \"cross-env NODE_ENV=development node --watch dist/main.js\"",
     "build": "tsc",
     "start": "node dist/main.js"
   },
@@ -19,11 +19,14 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "i18next": "^27.2.11",
     "i18next-fs-backend": "^2.7.3",
     "i18next-http-middleware": "^3.11.2",
+    "mongoose": "^9.13.4",
+    "redis": "^6.4.0",
     "zod": "^4.6.7"
   }
 }

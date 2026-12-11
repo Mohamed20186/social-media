@@ -1,6 +1,8 @@
 import dotenv from "dotenv";
 import { resolve } from "path";
 
+
+const nodeEnv = process.env.NODE_ENV ?? "development";
 const envFilePath = resolve(process.cwd(), `.env.${process.env.NODE_ENV}`)
 
 dotenv.config({
