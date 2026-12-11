@@ -26,6 +26,10 @@
   "lastNameMin": "Last name must be at least {{min}} characters",
   "lastNameMax": "Last name must be at most {{max}} characters",
   "invalidPhone": "Enter a valid Egyptian mobile number",
-  "emailInvalid": "Enter a valid email address"
-
+  "emailInvalid": "Enter a valid email address",
+  "passwordMismatch": "Passwords do not match",
+  "passwordContainsName": "Password must not contain your name",
+  "invalidGender": "Invalid gender",
+  "invalidLogoutType": "Invalid logout type",
+  "invalidOtp": "Invalid verification code"
 }
