@@ -2,8 +2,12 @@ import { z } from "zod";
 import { generalFields, type Translator } from "../../common/utils";
 import { GENDER_ENUM, LOGOUT_ENUM } from "../../common/enum";
 
-const genderValues: number[] = Object.values(GENDER_ENUM);
-const logoutValues: number[] = Object.values(LOGOUT_ENUM);
+const genderValues: number[] = Object.values(GENDER_ENUM).filter(
+  (value) => typeof value === "number",
+);
+const logoutValues: number[] = Object.values(LOGOUT_ENUM).filter(
+  (value) => typeof value === "number",
+);
 
 
 export const loginBodySchema = (t: Translator) => {
