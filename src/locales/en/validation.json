@@ -31,5 +31,8 @@
   "passwordContainsName": "Password must not contain your name",
   "invalidGender": "Invalid gender",
   "invalidLogoutType": "Invalid logout type",
-  "invalidOtp": "Invalid verification code"
+  "invalidOtp": "Invalid verification code",
+  "usernameMin": "Username must be at least 3 characters",
+  "usernameMax": "Username cannot exceed 30 characters",
+  "usernameInvalid": "Username can only contain letters, numbers, dots and underscores"
 }

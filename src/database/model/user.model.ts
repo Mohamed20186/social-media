@@ -215,4 +215,4 @@ userSchema.index({ createdAt: -1 }, { name: "newest_users" });
 
 export type UserDocument = InferSchemaType<typeof userSchema>;
 
-export const User = mongoose.model("User", userSchema);
+export const User = mongoose.model<IUser>("User", userSchema);
