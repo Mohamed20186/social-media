@@ -6,11 +6,12 @@ import {
   LANG_ENUM,
   ROLE_ENUM,
 } from "../../common/enum";
+import { IUser } from "../../common/interface/user.interface";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
 
-const userSchema = new mongoose.Schema(
+const userSchema = new mongoose.Schema<IUser>(
   {
     firstName: {
       type: String,
