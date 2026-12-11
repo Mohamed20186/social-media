@@ -8,9 +8,10 @@ const server_1 = __importDefault(require("./server"));
 require("./config/config.service");
 const connection_1 = __importDefault(require("./database/connection"));
 const runServer = async () => {
-    await (0, connection_1.default)();
-    server_1.default.listen(config_service_1.PORT, () => {
-        console.info(`Server running on port :: ${config_service_1.PORT}`);
+    await (0, connection_1.default)().then(() => {
+        server_1.default.listen(config_service_1.PORT, () => {
+            console.info(`Server running on port :: ${config_service_1.PORT}`);
+        });
     });
 };
 runServer();
