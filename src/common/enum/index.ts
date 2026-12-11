@@ -5,3 +5,4 @@ export { LANG_ENUM } from "./lang.enum";
 export { LOGOUT_ENUM } from "./logout.enum";
 export { ROLE_ENUM } from "./role.enum";
 export { TOKEN_TYPE_ENUM } from "./tokenType.enum";
+export { ACCOUNT_STATUS_ENUM } from "./accountStatus.enum";

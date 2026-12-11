@@ -1,0 +1,217 @@
+import mongoose from "mongoose";
+import type { InferSchemaType } from "mongoose";
+import {
+  ACCOUNT_STATUS_ENUM,
+  GENDER_ENUM,
+  LANG_ENUM,
+  ROLE_ENUM,
+} from "../../common/enum";
+
+const enumValues = (source: object): number[] =>
+  Object.values(source).filter((value): value is number => typeof value === "number");
+
+const userSchema = new mongoose.Schema(
+  {
+    firstName: {
+      type: String,
+      required: [true, "First name is required"],
+      minlength: [3, "First name must be at least 3 characters"],
+      maxlength: [50, "First name cannot exceed 50 characters"],
+      trim: true,
+    },
+
+    lastName: {
+      type: String,
+      required: [true, "Last name is required"],
+      minlength: [3, "Last name must be at least 3 characters"],
+      maxlength: [50, "Last name cannot exceed 50 characters"],
+      trim: true,
+    },
+
+    username: {
+      type: String,
+      required: [true, "Username is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      minlength: [3, "Username must be at least 3 characters"],
+      maxlength: [30, "Username cannot exceed 30 characters"],
+      match: [
+        /^[a-z0-9._]+$/,
+        "Username can only contain letters, numbers, dots and underscores",
+      ],
+    },
+
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Invalid email address"],
+    },
+
+    phone: {
+      type: String,
+    },
+
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      select: false,
+    },
+
+    role: {
+      type: Number,
+      required: true,
+      enum: enumValues(ROLE_ENUM),
+      default: ROLE_ENUM.USER,
+    },
+
+    gender: {
+      type: Number,
+      required: true,
+      enum: enumValues(GENDER_ENUM),
+      default: GENDER_ENUM.Male,
+    },
+
+    language: {
+      type: Number,
+      enum: enumValues(LANG_ENUM),
+      default: LANG_ENUM.EN,
+    },
+    bio: {
+      type: String,
+      maxlength: [160, "Bio cannot exceed 160 characters"],
+      trim: true,
+      default: "",
+    },
+    image: {
+      type: String,
+    },
+    coverImage: {
+      type: String,
+    },
+
+    location: {
+      type: String,
+      maxlength: [100, "Location cannot exceed 100 characters"],
+      trim: true,
+    },
+
+    website: {
+      type: String,
+      maxlength: [200, "Website cannot exceed 200 characters"],
+      trim: true,
+      match: [/^https?:\/\/\S+\.\S+$/, "Website must be a valid URL"],
+    },
+
+    dateOfBirth: {
+      type: Date,
+      validate: {
+        validator: (value: Date) => value.getTime() < Date.now(),
+        message: "Date of birth must be in the past",
+      },
+    },
+
+    interests: {
+      type: [{ type: String, trim: true, lowercase: true }],
+      default: [],
+      validate: {
+        validator: (values: string[]) => values.length <= 10,
+        message: "You can pick at most 10 interests",
+      },
+    },
+
+    isPrivate: {
+      type: Boolean,
+      default: false,
+    },
+
+    status: {
+      type: Number,
+      enum: enumValues(ACCOUNT_STATUS_ENUM),
+      default: ACCOUNT_STATUS_ENUM.ACTIVE,
+    },
+
+    deletedAt: {
+      type: Date,
+    },
+
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    isBlueVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    lastActiveAt: {
+      type: Date,
+    },
+
+    followersCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    followingCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    postsCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
+  },
+  {
+    timestamps: true,
+    strict: true,
+    strictQuery: true,
+
+    toJSON: {
+      virtuals: true,
+      versionKey: false,
+      transform: (_doc, ret) => {
+        delete (ret as { password?: string }).password;
+        return ret;
+      },
+    },
+
+    toObject: {
+      virtuals: true,
+    },
+  }
+);
+
+userSchema.virtual("userName").set(function (value) {
+  const parts = String(value).trim().split(/\s+/);
+  this.firstName = parts[0] ?? "";
+  this.lastName = parts.slice(1).join(" ");
+}).get(function () {
+  return `${this.firstName} ${this.lastName}`.trim();
+})
+
+userSchema.index(
+  { username: "text", firstName: "text", lastName: "text", bio: "text" },
+  { name: "user_search" }
+);
+
+userSchema.index({ status: 1, followersCount: -1 }, { name: "active_by_followers" });
+
+userSchema.index({ createdAt: -1 }, { name: "newest_users" });
+
+export type UserDocument = InferSchemaType<typeof userSchema>;
+
+export const User = mongoose.model("User", userSchema);

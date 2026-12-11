@@ -1,0 +1,6 @@
+export enum ACCOUNT_STATUS_ENUM {
+  ACTIVE = 0,
+  SUSPENDED = 1,
+  DEACTIVATED = 2,
+  DELETED = 3,
+}
