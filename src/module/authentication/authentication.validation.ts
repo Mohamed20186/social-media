@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { generalFields, type Translator } from "../../common/utils";
-import { GENDER_ENUM, LOGOUT_ENUM } from "../../enum";
+import { GENDER_ENUM, LOGOUT_ENUM } from "../../common/enum";
 
 const genderValues: number[] = Object.values(GENDER_ENUM);
 const logoutValues: number[] = Object.values(LOGOUT_ENUM);
