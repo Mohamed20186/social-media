@@ -58,7 +58,6 @@ const generalFields = (t: Translator) => {
       destination: z.string().optional(),
       path: z.string().optional(),
       filename: z.string().optional(),
-      // Set by processFile() after checking the real file content.
       detectedMimeType: z.string().optional(),
     }),
   };
