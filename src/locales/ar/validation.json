@@ -26,5 +26,10 @@
   "lastNameMin": "اسم العائلة لازم {{min}} حروف على الأقل",
   "lastNameMax": "اسم العائلة ميزيدش عن {{max}} حرف",
   "invalidPhone": "اكتب رقم موبايل مصري صحيح",
-  "emailInvalid": "اكتب إيميل صحيح"
+  "emailInvalid": "اكتب إيميل صحيح",
+  "passwordMismatch": "الباسوردين مش متطابقين",
+  "passwordContainsName": "الباسورد مينفعش يحتوي على اسمك",
+  "invalidGender": "النوع غير صحيح",
+  "invalidLogoutType": "نوع تسجيل الخروج غير صحيح",
+  "invalidOtp": "كود التحقق غير صحيح"
 }
