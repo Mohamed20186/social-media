@@ -15,7 +15,7 @@ export interface IUser {
   password: string;
   role: ROLE_ENUM;
   gender: GENDER_ENUM;
-  language?: LANG_ENUM;
+  preferredLanguage?: LANG_ENUM;
 
   bio?: string;
   image?: string;

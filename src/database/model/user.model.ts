@@ -11,7 +11,7 @@ import { IUser } from "../../common/interface/user.interface";
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
 
-const userSchema = new mongoose.Schema<IUser>(
+const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
   {
     firstName: {
       type: String,
@@ -76,7 +76,7 @@ const userSchema = new mongoose.Schema<IUser>(
       default: GENDER_ENUM.Male,
     },
 
-    language: {
+    preferredLanguage: {
       type: Number,
       enum: enumValues(LANG_ENUM),
       default: LANG_ENUM.EN,

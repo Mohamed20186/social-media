@@ -9,7 +9,14 @@ export class AuthenticationService {
        this.userModel = User  
     }
    async sginup(data: SignupBody) {
-  const user = await this.userModel.create(data);
+  const { confirmPassword, phone, gender, ...rest } = data;
+
+  const user = await this.userModel.create({
+    ...rest,
+    ...(phone ? { phone } : {}),
+    ...(gender !== undefined ? { gender } : {}),
+  });
+
   console.log(user);
 }
 
