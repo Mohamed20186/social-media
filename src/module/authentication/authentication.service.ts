@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from "express";
-import { signupDto } from "../dto/sginup.dto";
+import type { SignupBody } from "./authentication.validation";
 
 export class AuthenticationService {
     constructor() {
 
     }
-    sginup(data: signupDto){
+    sginup(data: SignupBody){
         console.log({
             this: this
         })
