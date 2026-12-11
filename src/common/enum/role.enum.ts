@@ -1,6 +1,4 @@
-export const ROLE_ENUM = Object.freeze({
-    USER: 0,
-    ADMIN: 1
-});
-
- Object.freeze(ROLE_ENUM)
+export enum ROLE_ENUM {
+  USER = 0,
+  ADMIN = 1,
+}
