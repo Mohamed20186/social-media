@@ -21,7 +21,6 @@ throw new TypeError("A non-empty jti string is required");
 }
 };
 
-/** هل التوكن ده ملغي؟ */
 export const isTokenRevoked = async ({ jti }: TokenIdParams): Promise<boolean> => {
 assertJti(jti);
 
