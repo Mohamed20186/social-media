@@ -27,6 +27,7 @@
     "i18next": "^27.2.11",
     "i18next-fs-backend": "^2.7.3",
     "i18next-http-middleware": "^3.11.2",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
     "redis": "^6.4.0",
     "zod": "^4.6.7"
