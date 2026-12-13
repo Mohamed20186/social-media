@@ -97,7 +97,6 @@ role = ROLE_ENUM.USER,
 const secrets: RoleSecrets = getRoleSecrets(role);
 const tokenPayload = { ...payload, role };
 
-// الـ options الثابتة بعد الـ spread عشان المستدعي ما يقدرش يغيّر algorithm ولا expiresIn.
 const accessToken: string = sign(
 { ...tokenPayload, jti: randomUUID() },
 secrets.access,
@@ -117,7 +116,6 @@ export const verifyToken = ({
 token,
 tokenType = TOKEN_TYPE_ENUM.accessTokenType,
 }: VerifyTokenParams): VerifiedToken => {
-// بنفك من غير تحقق الأول عشان نعرف الـ role، وبعدها نختار السر ونتحقق فعليًا.
 const decoded: string | JwtPayload | null = decode(token);
 
 if (!decoded || typeof decoded === "string" || !isRole(decoded.role)) {
