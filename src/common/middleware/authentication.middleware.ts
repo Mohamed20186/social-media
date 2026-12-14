@@ -97,7 +97,6 @@ export const authenticate = ({
                 throw new UnauthorizedException("errors:invalid_token");
             }
 
-            // jti is checked against the Redis denylist before we trust the token.
             if (await isTokenRevoked({ jti: decoded.jti })) {
                 throw new UnauthorizedException("errors:invalid_token");
             }
