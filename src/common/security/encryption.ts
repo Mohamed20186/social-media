@@ -44,6 +44,9 @@ const authTag: Buffer = cipher.getAuthTag();
 return [VERSION, iv.toString("hex"), authTag.toString("hex"), encrypted].join(SEPARATOR);
 };
 
+
+
+
 export const decryptData = ({ encryptedText }: DecryptParams): string => {
 if (typeof encryptedText !== "string") {
 throw new TypeError("Encrypted data must be a string");
