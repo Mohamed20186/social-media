@@ -35,7 +35,6 @@ export const otpAttemptsKey = ({ email, purpose }: OtpKeyParams): string =>
 export const otpCooldownKey = ({ email, purpose }: OtpKeyParams): string =>
   `auth:otp_cooldown:${purpose}:${email}`;
 
-// Holds the resend cooldown for one window, so two sends cannot both mail a code.
 export const acquireOtpCooldown = async ({
   email,
   purpose,
@@ -75,9 +74,7 @@ export const clearOtp = async ({
   await client.del(otpAttemptsKey({ email, purpose }));
 };
 
-// A match consumes the code inside the script, so two concurrent confirmations
-// cannot both use it. A mismatch counts an attempt, and reaching maxAttempts
-// destroys the code.
+
 const VERIFY_SCRIPT = `
 local stored = redis.call('GET', KEYS[1])
 if not stored then
