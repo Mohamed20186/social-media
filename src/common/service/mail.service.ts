@@ -1,8 +1,10 @@
 import { EMAIL_PASS, EMAIL_USER } from "../../config";
+import { buildEmailHtml } from "../utils/mail.templates";
 
 const APP_NAME = "Social Media";
 const SMTP_HOST = "smtp.gmail.com";
 const SMTP_PORT = 465;
+const CODE_TTL_MINUTES = 10;
 
 export interface SendMailParams {
   to: string;
@@ -54,6 +56,7 @@ const getTransporter = (): MailTransport => {
 
   const credentials = readMailCredentials();
 
+
   const nodemailer = require("nodemailer") as NodemailerModule;
 
   transporter = nodemailer.createTransport({
@@ -66,37 +69,6 @@ const getTransporter = (): MailTransport => {
 
   return transporter;
 };
-
-const baseTemplate = (title: string, bodyHtml: string): string => `
-  <div style="font-family: Arial, sans-serif; max-width: 480px; margin: auto;
-              border: 1px solid #eee; border-radius: 8px; padding: 24px;">
-    <h2 style="margin-top: 0;">${title}</h2>
-    ${bodyHtml}
-    <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
-    <small style="color: #888;">${APP_NAME}</small>
-  </div>
-`;
-
-const codeTemplate = ({
-  title,
-  greeting,
-  message,
-  code,
-  note,
-}: {
-  title: string;
-  greeting: string;
-  message: string;
-  code: string;
-  note: string;
-}): string =>
-  baseTemplate(
-    title,
-    `<p>${greeting}</p>
-     <p>${message}</p>
-     <p style="font-size: 32px; letter-spacing: 6px; font-weight: bold;">${code}</p>
-     <p style="color: #888;">${note}</p>`,
-  );
 
 export const sendMail = async ({
   to,
@@ -123,13 +95,15 @@ export const sendVerificationMail = async ({
   await sendMail({
     to,
     subject: "Confirm your email",
-    text: `Hi ${firstName}, your confirmation code is ${code}. It expires in 10 minutes.`,
-    html: codeTemplate({
+    text: `Hi ${firstName}, your confirmation code is ${code}. It expires in ${CODE_TTL_MINUTES} minutes.`,
+    html: buildEmailHtml({
+      appName: APP_NAME,
       title: "Confirm your email",
       greeting: `Hi ${firstName},`,
-      message: "Use this code to confirm your account. It expires in 10 minutes.",
-      code,
-      note: "If you didn't create this account, ignore this email.",
+      message: `Use the following code to confirm your account. The code is valid for ${CODE_TTL_MINUTES} minutes.`,
+      otp: code,
+      note: "If you didn't create this account, ignore this message. Your account stays inactive.",
+      dir: "ltr",
     }),
   });
 };
@@ -142,13 +116,15 @@ export const sendPasswordResetMail = async ({
   await sendMail({
     to,
     subject: "Reset your password",
-    text: `Hi ${firstName}, your password reset code is ${code}. It expires in 10 minutes.`,
-    html: codeTemplate({
+    text: `Hi ${firstName}, your password reset code is ${code}. It expires in ${CODE_TTL_MINUTES} minutes.`,
+    html: buildEmailHtml({
+      appName: APP_NAME,
       title: "Reset your password",
       greeting: `Hi ${firstName},`,
-      message: "Use this code to set a new password. It expires in 10 minutes.",
-      code,
-      note: "If you didn't ask for this, ignore this email. Your password will not change.",
+      message: `Use the following code to set a new password. The code is valid for ${CODE_TTL_MINUTES} minutes.`,
+      otp: code,
+      note: "If you didn't ask for a password reset, ignore this message. Your password will not change.",
+      dir: "ltr",
     }),
   });
 };
