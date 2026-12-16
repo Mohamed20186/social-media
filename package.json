@@ -30,6 +30,7 @@
     "i18next-http-middleware": "^3.11.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
+    "nodemailer": "^10.6.7",
     "redis": "^6.4.0",
     "zod": "^4.6.7"
   }
