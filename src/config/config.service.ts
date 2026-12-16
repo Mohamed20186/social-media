@@ -28,3 +28,26 @@ export const ORIGIN: string[] = (process.env.ORIGIN || "")
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);
+
+const assertDistinctJwtSecrets = (): void => {
+  const secrets: [string, string | undefined][] = [
+    ["JWT_ACCESS_USER_SECRET", JWT_ACCESS_USER_SECRET],
+    ["JWT_ACCESS_ADMIN_SECRET", JWT_ACCESS_ADMIN_SECRET],
+    ["JWT_REFRESH_USER_SECRET", JWT_REFRESH_USER_SECRET],
+    ["JWT_REFRESH_ADMIN_SECRET", JWT_REFRESH_ADMIN_SECRET],
+  ];
+
+  const provided = secrets.filter(([, value]) => Boolean(value));
+
+  for (const [name, value] of provided) {
+    const duplicate = provided.find(
+      ([otherName, otherValue]) => otherName !== name && otherValue === value,
+    );
+
+    if (duplicate) {
+      throw new Error(`${name} and ${duplicate[0]} must not share the same value`);
+    }
+  }
+};
+
+assertDistinctJwtSecrets();

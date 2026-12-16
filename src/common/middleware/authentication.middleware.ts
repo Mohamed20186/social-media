@@ -10,6 +10,7 @@ import {
 import type { IUserDocument } from "../interface";
 import { verifyToken, type VerifiedToken } from "../security/jwt";
 import { isTokenRevoked } from "../security/token-revocation";
+import { authenticationRepository } from "../../repository/authentication.repository";
 
 declare global {
     namespace Express {
@@ -98,6 +99,14 @@ export const authenticate = ({
             }
 
             if (await isTokenRevoked({ jti: decoded.jti })) {
+                // A revoked refresh token can only mean it was already used.
+                // Kill the whole family so a stolen token cannot outlive the rotation.
+                if (tokenType === TOKEN_TYPE_ENUM.refreshTokenType) {
+                    await authenticationRepository.incrementTokenVersion({
+                        userId: decoded.sub,
+                    });
+                }
+
                 throw new UnauthorizedException("errors:invalid_token");
             }
 
