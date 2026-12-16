@@ -84,15 +84,16 @@ authenticationRouter.post(
   authenticate({ tokenType: TOKEN_TYPE_ENUM.refreshTokenType }),
   responseFormatterMiddeware(async (req: Request, res: Response) => {
     const auth = req.auth;
+    const user = req.user;
 
-    if (!auth?.sub || !auth.jti || !auth.exp) {
+    if (!auth?.sub || !auth.jti || !auth.exp || !user) {
       throw new UnauthorizedException("errors:invalid_token");
     }
 
     const tokens = await authenticationService.refreshToken({
-      userId: auth.sub,
-      role: auth.role,
-      tokenVersion: Number(auth.tokenVersion ?? 0),
+      userId: user.id,
+      role: user.role,
+      tokenVersion: Number(user.tokenVersion ?? 0),
       jti: auth.jti,
       exp: auth.exp,
     });
