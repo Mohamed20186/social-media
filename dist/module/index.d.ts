@@ -1,2 +1,2 @@
-export { authenticationRouter } from "./authentication/authentication.controller";
+export * from "./authentication";
 //# sourceMappingURL=index.d.ts.map
