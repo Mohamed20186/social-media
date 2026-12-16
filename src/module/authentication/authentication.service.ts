@@ -1,6 +1,7 @@
 import { mongo } from "mongoose";
-import { ACCOUNT_STATUS_ENUM } from "../../common/enum";
+import { ACCOUNT_STATUS_ENUM, LOGOUT_ENUM, type ROLE_ENUM } from "../../common/enum";
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   UnauthorizedException,
@@ -8,11 +9,27 @@ import {
 import type { IUserDocument } from "../../common/interface";
 import { comparePassword, hashPassword } from "../../common/security/hash";
 import { createToken, type CreateTokenResult } from "../../common/security/jwt";
+import { revokeToken } from "../../common/security/token-revocation";
 import { authenticationRepository } from "../../repository/authentication.repository";
 import type { LoginBody, SignupBody } from "./authentication.validation";
 
 export interface LoginResult extends CreateTokenResult {
   user: IUserDocument;
+}
+
+export interface RefreshTokenParams {
+  userId: string;
+  role: ROLE_ENUM;
+  tokenVersion: number;
+  jti: string;
+  exp: number;
+}
+
+export interface LogoutParams {
+  userId: string;
+  logoutType: number;
+  jti: string;
+  exp: number;
 }
 
 const isDuplicateKeyError = (error: unknown): error is mongo.MongoServerError =>
@@ -77,6 +94,44 @@ export class AuthenticationService {
     });
 
     return { user, ...tokens };
+  }
+
+  async refreshToken({
+    userId,
+    role,
+    tokenVersion,
+    jti,
+    exp,
+  }: RefreshTokenParams): Promise<CreateTokenResult> {
+    const outcome = await revokeToken({ jti, exp });
+
+    if (outcome !== "revoked") {
+      throw new UnauthorizedException("errors:invalid_token");
+    }
+
+    return createToken({
+      payload: { tokenVersion },
+      role,
+      accessOptions: { subject: userId },
+      refreshOptions: { subject: userId },
+    });
+  }
+
+  async logout({ userId, logoutType, jti, exp }: LogoutParams): Promise<void> {
+    switch (logoutType) {
+      case LOGOUT_ENUM.ALL: {
+        await authenticationRepository.incrementTokenVersion({ userId });
+        return;
+      }
+
+      case LOGOUT_ENUM.DEVICE: {
+        await revokeToken({ jti, exp });
+        return;
+      }
+
+      default:
+        throw new BadRequestException("validation:invalidLogoutType");
+    }
   }
 }
 
