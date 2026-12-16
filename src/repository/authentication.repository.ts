@@ -17,6 +17,9 @@ export interface FindUserByEmailParams {
 export interface UserIdParams {
   userId: string;
 }
+export interface FindUserByIdParams extends UserIdParams {
+  withPassword?: boolean;
+}
 export interface UpdatePasswordParams extends UserIdParams {
   password: string;
 }
@@ -42,8 +45,12 @@ const findUserByPhone = async (
 
 const findUserById = async ({
   userId,
-}: UserIdParams): Promise<IUserDocument | null> => {
-  return await userRepository.findById({ id: userId });
+  withPassword = false,
+}: FindUserByIdParams): Promise<IUserDocument | null> => {
+  return await userRepository.findById({
+    id: userId,
+    ...(withPassword ? { options: { select: "+password" } } : {}),
+  });
 };
 
 
