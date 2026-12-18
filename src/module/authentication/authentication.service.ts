@@ -120,14 +120,13 @@ export class AuthenticationService {
   async signup(data: SignupBody): Promise<IUserDocument> {
     const { confirmPassword, phone, gender, ...rest } = data;
 
-    const password = await hashPassword({ plainText: rest.password });
-
     let user: IUserDocument;
 
     try {
+      // The password reaches the model in plain text: the pre save hook on the user schema
+      // hashes it, so this is the only place a new password gets hashed on create.
       user = await authenticationRepository.createUser({
         ...rest,
-        password,
         ...(phone ? { phone } : {}),
         ...(gender !== undefined ? { gender } : {}),
       });
