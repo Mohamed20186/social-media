@@ -8,6 +8,7 @@ import {
 } from "../../common/enum";
 import { IUser } from "../../common/interface/user.interface";
 import { hashPassword } from "../../common/security/hash";
+import { sendWelcomeMail } from "../../common/service/mail.service";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
@@ -242,6 +243,26 @@ userSchema.pre("findOneAndUpdate", async function () {
   }
 
   await hashPasswordInUpdate(update);
+});
+
+// Mongoose clears `isNew` before the post hooks run, so record it up front.
+userSchema.pre("save", function () {
+  this.$locals.wasNew = this.isNew;
+});
+
+// Sends the welcome email once, when the account is first inserted. A mail
+// failure must never fail the save, so it is logged instead of thrown. This
+// belongs in a service next to the OTP mails once it grows past one message.
+userSchema.post("save", async function () {
+  if (this.$locals.wasNew !== true) {
+    return;
+  }
+
+  try {
+    await sendWelcomeMail({ to: this.email, firstName: this.firstName });
+  } catch (error) {
+    console.error("user: could not send the welcome email", error);
+  }
 });
 
 userSchema.virtual("userName").set(function (value) {
