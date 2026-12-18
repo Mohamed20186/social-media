@@ -8,7 +8,6 @@ import {
 } from "../../common/enum";
 import { IUser } from "../../common/interface/user.interface";
 import { hashPassword } from "../../common/security/hash";
-import { encryptData } from "../../common/security/encryption";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
@@ -202,10 +201,6 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
 userSchema.pre("save", async function () {
 if (this.isModified("password")) {
 this.password = await hashPassword({ plainText: this.password });
-}
-
-if (this.isModified("phone") && this.phone) {
-this.phone = await encryptData({ plainText: this.phone });
 }
 });
 
