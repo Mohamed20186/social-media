@@ -8,7 +8,7 @@ import {
   UnauthorizedException,
 } from "../../common/exceptions/appException";
 import type { IUserDocument } from "../../common/interface";
-import { comparePassword, hashPassword } from "../../common/security/hash";
+import { comparePassword } from "../../common/security/hash";
 import { createToken, type CreateTokenResult } from "../../common/security/jwt";
 import { generateOtp } from "../../common/security/random";
 import { revokeToken } from "../../common/security/token-revocation";
@@ -302,12 +302,11 @@ export class AuthenticationService {
       throw new BadRequestException("auth:invalid_reset_code");
     }
 
-    const passwordHash = await hashPassword({ plainText: password });
-
+    // The user model hashes the password in its findOneAndUpdate hook.
     // updatePassword bumps tokenVersion, so every old access and refresh token dies.
     await authenticationRepository.updatePassword({
       userId: user.id,
-      password: passwordHash,
+      password,
     });
   }
 
@@ -338,11 +337,9 @@ export class AuthenticationService {
       throw new BadRequestException("auth:same_password");
     }
 
-    const passwordHash = await hashPassword({ plainText: password });
-
     const updated = await authenticationRepository.updatePassword({
       userId,
-      password: passwordHash,
+      password,
     });
 
     if (!updated) {
