@@ -19,6 +19,11 @@ export interface SendCodeMailParams {
   firstName: string;
 }
 
+export interface SendWelcomeMailParams {
+  to: string;
+  firstName: string;
+}
+
 interface MailTransport {
   sendMail(message: {
     from: string;
@@ -124,6 +129,25 @@ export const sendPasswordResetMail = async ({
       message: `Use the following code to set a new password. The code is valid for ${CODE_TTL_MINUTES} minutes.`,
       otp: code,
       note: "If you didn't ask for a password reset, ignore this message. Your password will not change.",
+      dir: "ltr",
+    }),
+  });
+};
+
+export const sendWelcomeMail = async ({
+  to,
+  firstName,
+}: SendWelcomeMailParams): Promise<void> => {
+  await sendMail({
+    to,
+    subject: `Welcome to ${APP_NAME}`,
+    text: `Hi ${firstName}, welcome to ${APP_NAME}. Confirm your email address to start using your account.`,
+    html: buildEmailHtml({
+      appName: APP_NAME,
+      title: "Welcome aboard",
+      greeting: `Hi ${firstName},`,
+      message: `Your ${APP_NAME} account is ready. Confirm your email address to start using it.`,
+      note: "If you didn't create this account, ignore this message.",
       dir: "ltr",
     }),
   });

@@ -21,6 +21,7 @@ export interface FindUserByIdParams extends UserIdParams {
   withPassword?: boolean;
 }
 export interface UpdatePasswordParams extends UserIdParams {
+  // Plain text: the user model's findOneAndUpdate hook hashes it.
   password: string;
 }
 const createUser = async (data: CreateUserData): Promise<IUserDocument> => {
