@@ -123,8 +123,7 @@ export class AuthenticationService {
     let user: IUserDocument;
 
     try {
-      // The password reaches the model in plain text: the pre save hook on the user schema
-      // hashes it, so this is the only place a new password gets hashed on create.
+      
       user = await authenticationRepository.createUser({
         ...rest,
         ...(phone ? { phone } : {}),

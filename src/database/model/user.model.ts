@@ -8,6 +8,7 @@ import {
 } from "../../common/enum";
 import { IUser } from "../../common/interface/user.interface";
 import { hashPassword } from "../../common/security/hash";
+import { encryptData } from "../../common/security/encryption";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
@@ -197,15 +198,15 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
   }
 );
 
-// save() also runs for changes that have nothing to do with the password (profile edits,
-// marking the email verified, counters...), so isModified keeps us from hashing an already
-// hashed password a second time and locking the user out.
-userSchema.pre("save", async function () {
-  if (!this.isModified("password")) {
-    return;
-  }
 
-  this.password = await hashPassword({ plainText: this.password });
+userSchema.pre("save", async function () {
+if (this.isModified("password")) {
+this.password = await hashPassword({ plainText: this.password });
+}
+
+if (this.isModified("phone") && this.phone) {
+this.phone = await encryptData({ plainText: this.phone });
+}
 });
 
 userSchema.virtual("userName").set(function (value) {
