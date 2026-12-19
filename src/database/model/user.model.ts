@@ -232,12 +232,10 @@ this.password = await hashPassword({ plainText: this.password });
 }
 });
 
-// Runs for findByIdAndUpdate too: Mongoose calls findOneAndUpdate underneath it.
-// Password updates therefore need no hashing in the service layer.
+
 userSchema.pre("findOneAndUpdate", async function () {
   const update: unknown = this.getUpdate();
 
-  // An aggregation pipeline (an array) cannot carry a hashed password, so skip it.
   if (!isRecord(update)) {
     return;
   }
@@ -245,14 +243,11 @@ userSchema.pre("findOneAndUpdate", async function () {
   await hashPasswordInUpdate(update);
 });
 
-// Mongoose clears `isNew` before the post hooks run, so record it up front.
 userSchema.pre("save", function () {
   this.$locals.wasNew = this.isNew;
 });
 
-// Sends the welcome email once, when the account is first inserted. A mail
-// failure must never fail the save, so it is logged instead of thrown. This
-// belongs in a service next to the OTP mails once it grows past one message.
+
 userSchema.post("save", async function () {
   if (this.$locals.wasNew !== true) {
     return;
