@@ -7,7 +7,6 @@ export interface SetWithTtlParams {
   ttlSeconds: number;
 }
 
-/** نفس شكل setWithTtl، لأن العملية نفسها بس بشرط NX. */
 export type SetIfNotExistsParams = SetWithTtlParams;
 
 export interface IncrementWithExpiryParams {
