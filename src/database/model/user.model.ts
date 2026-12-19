@@ -8,10 +8,37 @@ import {
 } from "../../common/enum";
 import { IUser, IUserDocument } from "../../common/interface/user.interface";
 import { hashPassword } from "../../common/security/hash";
-import { encryptData } from "../../common/security/encryption";
+import { sendWelcomeMail } from "../../common/service/mail.service";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+// argon2 hashes start with `$argon2id$`, `$argon2i$` or `$argon2d$`;
+// bcrypt hashes with `$2a$`, `$2b$` or `$2y$`.
+const isPasswordHash = (value: string): boolean =>
+  /^\$argon2(id|i|d)\$/.test(value) || /^\$2[aby]\$/.test(value);
+
+// Hashes a password carried by an update query, in either shape Mongoose accepts
+// (a plain object or an operator object with `$set`), so callers pass plain text.
+// A value that already looks like a hash is left alone, so nothing is hashed twice.
+const hashPasswordInUpdate = async (update: Record<string, unknown>): Promise<void> => {
+  const set = update.$set;
+
+  if (isRecord(set) && typeof set.password === "string") {
+    if (!isPasswordHash(set.password)) {
+      set.password = await hashPassword({ plainText: set.password });
+    }
+
+    return;
+  }
+
+  if (typeof update.password === "string" && !isPasswordHash(update.password)) {
+    update.password = await hashPassword({ plainText: update.password });
+  }
+};
 
 const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
   {
@@ -203,10 +230,39 @@ userSchema.pre("save", async function (this : IUserDocument & {wasNew : boolean}
 if (this.isModified("password")) {
 this.password = await hashPassword({ plainText: this.password });
 }
+});
 
-if (this.isModified("phone") && this.phone) {
-this.phone = await encryptData({ plainText: this.phone });
-}
+// Runs for findByIdAndUpdate too: Mongoose calls findOneAndUpdate underneath it.
+// Password updates therefore need no hashing in the service layer.
+userSchema.pre("findOneAndUpdate", async function () {
+  const update: unknown = this.getUpdate();
+
+  // An aggregation pipeline (an array) cannot carry a hashed password, so skip it.
+  if (!isRecord(update)) {
+    return;
+  }
+
+  await hashPasswordInUpdate(update);
+});
+
+// Mongoose clears `isNew` before the post hooks run, so record it up front.
+userSchema.pre("save", function () {
+  this.$locals.wasNew = this.isNew;
+});
+
+// Sends the welcome email once, when the account is first inserted. A mail
+// failure must never fail the save, so it is logged instead of thrown. This
+// belongs in a service next to the OTP mails once it grows past one message.
+userSchema.post("save", async function () {
+  if (this.$locals.wasNew !== true) {
+    return;
+  }
+
+  try {
+    await sendWelcomeMail({ to: this.email, firstName: this.firstName });
+  } catch (error) {
+    console.error("user: could not send the welcome email", error);
+  }
 });
 
 userSchema.virtual("userName").set(function (value) {
