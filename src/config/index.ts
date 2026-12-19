@@ -10,10 +10,12 @@ export {
   JWT_ACCESS_USER_SECRET,
   JWT_REFRESH_ADMIN_SECRET,
   JWT_REFRESH_USER_SECRET,
+  MAX_FILE_SIZE_MB,
   ORIGIN,
   PORT,
   REDIS_URI,
   REFRESH_EXPIRES_IN,
   TOKEN_ALGORITHM,
+  UPLOAD_DIR,
 } from "./config.service";
 export { default as i18next } from "./i18n";

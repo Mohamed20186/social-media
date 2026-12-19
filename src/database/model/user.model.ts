@@ -6,7 +6,7 @@ import {
   LANG_ENUM,
   ROLE_ENUM,
 } from "../../common/enum";
-import { IUser } from "../../common/interface/user.interface";
+import { IUser, IUserDocument } from "../../common/interface/user.interface";
 import { hashPassword } from "../../common/security/hash";
 import { encryptData } from "../../common/security/encryption";
 
@@ -199,7 +199,7 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
 );
 
 
-userSchema.pre("save", async function () {
+userSchema.pre("save", async function (this : IUserDocument & {wasNew : boolean}) {
 if (this.isModified("password")) {
 this.password = await hashPassword({ plainText: this.password });
 }

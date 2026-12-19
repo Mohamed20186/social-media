@@ -5,11 +5,21 @@ import { AppException, errorHandlerMiddleware } from "./common";
 import i18next from "./config/i18n";
 import i18nextMiddleware  from "i18next-http-middleware";
 import { languageMiddleware } from "./common/middleware/language.middleware";
+import { UPLOAD_DIR } from "./config";
 
  
 const app : express.Application = express()
 app.use(express.json())
 app.use(languageMiddleware)
+
+app.use(
+  "/uploads",
+  (req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+    next();
+  },
+  express.static(UPLOAD_DIR),
+)
 
 app.get("/health",(req:Request,res:Response,next:NextFunction)=>{
    throw new AppException("errors:not_found",500,{})
@@ -21,6 +31,7 @@ app.get("/health",(req:Request,res:Response,next:NextFunction)=>{
 })
 
 app.use("/auth",routers.authenticationRouter)
+app.use("/user",routers.userRouter)
 
 app.use(errorHandlerMiddleware)
 export default app

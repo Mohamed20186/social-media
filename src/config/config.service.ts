@@ -24,6 +24,10 @@ export const REFRESH_EXPIRES_IN: number = Number(process.env.REFRESH_EXPIRES_IN)
 export const REDIS_URI: string | undefined = process.env.REDIS_URI;
 export const EMAIL_PASS: string | undefined = process.env.EMAIL_PASS;
 export const EMAIL_USER: string | undefined = process.env.EMAIL_USER;
+export const UPLOAD_DIR: string = resolve(process.cwd(), process.env.UPLOAD_DIR || "uploads");
+const parsedMaxFileSize: number = Number(process.env.MAX_FILE_SIZE_MB || 5);
+export const MAX_FILE_SIZE_MB: number =
+  Number.isFinite(parsedMaxFileSize) && parsedMaxFileSize > 0 ? parsedMaxFileSize : 5;
 export const ORIGIN: string[] = (process.env.ORIGIN || "")
   .split(",")
   .map((o) => o.trim())

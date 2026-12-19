@@ -2,7 +2,10 @@
   "uploaded": "File uploaded",
   "deleted": "File deleted",
   "invalid_type": "File type is not supported",
-  "too_large": "File is too large, maximum {size}",
+  "too_large": "File is too large, maximum {{size}}",
   "no_file": "No file was uploaded",
-  "upload_failed": "Upload failed"
+  "upload_failed": "Upload failed",
+  "too_many_files": "Too many files, maximum {{max}}",
+  "unexpected_file": "Unexpected file field: {{field}}",
+  "invalid_form": "Invalid upload request"
 }

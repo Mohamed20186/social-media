@@ -2,6 +2,7 @@
   "profile_fetched": "Profile fetched",
   "profile_updated": "Profile updated",
   "avatar_updated": "Profile picture updated",
+  "avatar_deleted": "Profile picture deleted",
   "cover_updated": "Cover picture updated",
   "user_not_found": "User not found",
   "account_deleted": "Account deleted",

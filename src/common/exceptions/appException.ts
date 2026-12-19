@@ -32,7 +32,7 @@ export class UnauthorizedException extends AppException {
 
 // 403
 export class ForbiddenException extends AppException {
-  constructor(message = " errors:forbidden", options?: ErrorOptions) {
+  constructor(message = "errors:forbidden", options?: ErrorOptions) {
     super(message, 403, options);
   }
 }
@@ -48,6 +48,13 @@ export class NotFoundException extends AppException {
 export class ConflictException extends AppException {
   constructor(message = "errors:conflict", options?: ErrorOptions) {
     super(message, 409, options);
+  }
+}
+
+// 413
+export class PayloadTooLargeException extends AppException {
+  constructor(message = "errors:payload_too_large", options?: ErrorOptions) {
+    super(message, 413, options);
   }
 }
 
