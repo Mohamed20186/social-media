@@ -5,4 +5,5 @@ export { HASH_ENUM } from "./hash.enum";
 export { LANG_ENUM } from "./lang.enum";
 export { LOGOUT_ENUM } from "./logout.enum";
 export { ROLE_ENUM } from "./role.enum";
+export { STORAGE_APPROACH_ENUM } from "./storageApproach.enum";
 export { TOKEN_TYPE_ENUM } from "./tokenType.enum";

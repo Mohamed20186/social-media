@@ -5,6 +5,7 @@ import { mkdirSync, promises as fileSystem } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import multer, { MulterError } from "multer";
 import { MAX_FILE_SIZE_MB, UPLOAD_DIR } from "../../config/config.service";
+import { STORAGE_APPROACH_ENUM } from "../enum";
 import {
   AppException,
   BadRequestException,
@@ -47,6 +48,7 @@ export interface UploadOptions {
   folder?: string;
   types?: readonly string[];
   maxFileSizeMb?: number;
+  storageApproach?: STORAGE_APPROACH_ENUM;
 }
 
 export interface ProcessOptions {
@@ -128,41 +130,63 @@ const toUploadException = (
   }
 };
 
+const buildStorage = (
+  storageApproach: STORAGE_APPROACH_ENUM,
+  folder: string,
+): multer.StorageEngine => {
+  switch (storageApproach) {
+    case STORAGE_APPROACH_ENUM.memory:
+      return multer.memoryStorage();
+
+    case STORAGE_APPROACH_ENUM.disk: {
+      const destination = destinationFor(folder);
+
+      return multer.diskStorage({
+        destination: (
+          req: Request,
+          file: Express.Multer.File,
+          callback: (error: Error | null, destination: string) => void,
+        ): void => {
+          try {
+            mkdirSync(destination, { recursive: true });
+            callback(null, destination);
+          } catch (error) {
+            callback(
+              error instanceof Error
+                ? error
+                : new InternalServerErrorException("upload:upload_failed"),
+              "",
+            );
+          }
+        },
+
+        filename: (
+          req: Request,
+          file: Express.Multer.File,
+          callback: (error: Error | null, filename: string) => void,
+        ): void => {
+          const extension = MIME_EXTENSIONS[file.mimetype] ?? "";
+          callback(null, `${randomUUID()}${extension}`);
+        },
+      });
+    }
+
+    default: {
+      const unreachable: never = storageApproach;
+      throw new InternalServerErrorException(
+        `Unsupported storage approach: ${String(unreachable)}`,
+      );
+    }
+  }
+};
+
 export const createUploader = ({
   folder = "general",
   types = FILE_TYPES.images,
   maxFileSizeMb = MAX_FILE_SIZE_MB,
+  storageApproach = STORAGE_APPROACH_ENUM.disk,
 }: UploadOptions = {}): multer.Multer => {
-  const destination = destinationFor(folder);
-
-  const storage = multer.diskStorage({
-    destination: (
-      req: Request,
-      file: Express.Multer.File,
-      callback: (error: Error | null, destination: string) => void,
-    ): void => {
-      try {
-        mkdirSync(destination, { recursive: true });
-        callback(null, destination);
-      } catch (error) {
-        callback(
-          error instanceof Error
-            ? error
-            : new InternalServerErrorException("upload:upload_failed"),
-          "",
-        );
-      }
-    },
-
-    filename: (
-      req: Request,
-      file: Express.Multer.File,
-      callback: (error: Error | null, filename: string) => void,
-    ): void => {
-      const extension = MIME_EXTENSIONS[file.mimetype] ?? "";
-      callback(null, `${randomUUID()}${extension}`);
-    },
-  });
+  const storage = buildStorage(storageApproach, folder);
 
   const fileFilter = (
     req: Request,
@@ -269,12 +293,14 @@ const checkFile = async (
   file: UploadedFile,
   types: readonly string[],
 ): Promise<{ mime: string; ext: string }> => {
-  if (!file.path) {
+  if (!file.path && !file.buffer) {
     throw new BadRequestException("upload:no_file");
   }
 
-  const { fileTypeFromFile } = await import("file-type");
-  const detected = await fileTypeFromFile(file.path);
+  const { fileTypeFromBuffer, fileTypeFromFile } = await import("file-type");
+  const detected = file.path
+    ? await fileTypeFromFile(file.path)
+    : await fileTypeFromBuffer(file.buffer);
 
   if (
     !detected ||
@@ -318,14 +344,16 @@ export const processFile = ({
 
         file.detectedMimeType = real.mime;
 
-        const base = file.filename.replace(/\.[^.]+$/, "");
-        const realName = `${base}.${real.ext}`;
+        if (file.path && file.filename && file.destination) {
+          const base = file.filename.replace(/\.[^.]+$/, "");
+          const realName = `${base}.${real.ext}`;
 
-        if (file.filename !== realName) {
-          const realPath = resolve(file.destination, realName);
-          await fileSystem.rename(file.path, realPath);
-          file.filename = realName;
-          file.path = realPath;
+          if (file.filename !== realName) {
+            const realPath = resolve(file.destination, realName);
+            await fileSystem.rename(file.path, realPath);
+            file.filename = realName;
+            file.path = realPath;
+          }
         }
       }
 

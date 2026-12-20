@@ -28,6 +28,17 @@ export const UPLOAD_DIR: string = resolve(process.cwd(), process.env.UPLOAD_DIR 
 const parsedMaxFileSize: number = Number(process.env.MAX_FILE_SIZE_MB || 5);
 export const MAX_FILE_SIZE_MB: number =
   Number.isFinite(parsedMaxFileSize) && parsedMaxFileSize > 0 ? parsedMaxFileSize : 5;
+export const AWS_REGION: string | undefined = process.env.AWS_REGION;
+export const AWS_ACCESS_KEY_ID: string | undefined = process.env.AWS_ACCESS_KEY_ID;
+export const AWS_SECRET_ACCESS_KEY: string | undefined = process.env.AWS_SECRET_ACCESS_KEY;
+export const AWS_S3_BUCKET_NAME: string | undefined = process.env.AWS_S3_BUCKET_NAME;
+export const AWS_S3_KEY_PREFIX: string = (process.env.AWS_S3_KEY_PREFIX || "")
+  .trim()
+  .replace(/^\/+|\/+$/g, "");
+export const AWS_S3_PUBLIC_BASE_URL: string | undefined = process.env.AWS_S3_PUBLIC_BASE_URL;
+const parsedS3ExpiresIn: number = Number(process.env.AWS_S3_PRESIGNED_EXPIRES_IN || 3600);
+export const AWS_S3_PRESIGNED_EXPIRES_IN: number =
+  Number.isFinite(parsedS3ExpiresIn) && parsedS3ExpiresIn > 0 ? parsedS3ExpiresIn : 3600;
 export const ORIGIN: string[] = (process.env.ORIGIN || "")
   .split(",")
   .map((o) => o.trim())
