@@ -21,6 +21,9 @@ const firebaseConfig = {
   measurementId: "G-4MPFP3EZG2",
 };
 
+const DEFAULT_VAPID_KEY =
+  "BGdibY_Ok-FhfcUJ9-vv0YYMxtJUQ6XrjNtKEQjXCPyiXrJNdDMbHGx2XtAnz_Bqfuk5idCKeFrp1qRK55k9UpQ";
+
 const STORAGE_KEYS = {
   apiBase: "sm_notif_api_base",
   lang: "sm_notif_lang",
@@ -305,7 +308,8 @@ const requestFcmToken = async () => {
     }
 
     const registration = await ensureServiceWorker();
-    const vapidKey = ui.vapidInput.value.trim();
+    const vapidKey = ui.vapidInput.value.trim() || DEFAULT_VAPID_KEY;
+    ui.vapidInput.value = vapidKey;
     localStorage.setItem(STORAGE_KEYS.vapid, vapidKey);
 
     const tokenOptions = {
@@ -564,7 +568,8 @@ const hydrateSavedSettings = () => {
     localStorage.getItem(STORAGE_KEYS.apiBase) || defaultOrigin;
   ui.langSelect.value = localStorage.getItem(STORAGE_KEYS.lang) || "en";
   ui.jwtInput.value = localStorage.getItem(STORAGE_KEYS.jwt) || "";
-  ui.vapidInput.value = localStorage.getItem(STORAGE_KEYS.vapid) || "";
+  ui.vapidInput.value =
+    localStorage.getItem(STORAGE_KEYS.vapid) || DEFAULT_VAPID_KEY;
 
   const cachedFcmToken = localStorage.getItem(STORAGE_KEYS.fcmToken);
   if (cachedFcmToken) {
