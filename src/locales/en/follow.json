@@ -1,8 +1,16 @@
 {
   "follow_success": "Followed successfully",
   "unfollow_success": "Unfollowed successfully",
-  "already_following": "You already follow this user",
-  "not_following": "You do not follow this user",
+  "request_sent": "Friend request sent",
+  "request_accepted": "Friend request accepted",
+  "request_rejected": "Friend request rejected",
+  "request_cancelled": "Friend request cancelled",
+  "request_already_sent": "Friend request already sent",
+  "request_not_found": "Friend request not found",
+  "requests_fetched": "Friend requests fetched",
+  "friends_fetched": "Friends list fetched",
+  "already_following": "You are already connected with this user",
+  "not_following": "You are not connected with this user",
   "followers_list": "Followers fetched",
   "following_list": "Following fetched",
   "cannot_follow_self": "You cannot follow yourself"
