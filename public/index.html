@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media — Firebase Notification Tester</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Notification System Tester</h1>
+          <p>Firebase Cloud Messaging (`social-media-9820a`) + Express API Sandbox</p>
+        </div>
+        <div class="badges">
+          <span id="originBadge" class="badge warn">Origin: Checking...</span>
+          <span id="permBadge" class="badge warn">Permission: Checking...</span>
+          <span id="swBadge" class="badge warn">Service Worker: Pending</span>
+          <span id="authBadge" class="badge warn">API Auth: Guest</span>
+        </div>
+      </header>
+
+      <div id="originWarning" class="alert hidden">
+        <strong>Action needed:</strong> Web Push &amp; Service Workers only work over
+        <code>http://localhost</code> or <code>https://</code> (not <code>file://</code>).
+        Start the backend (<code>npm run dev</code>) and open
+        <code>http://localhost:3000</code> in your browser.
+      </div>
+
+      <main class="grid">
+        <div class="stack">
+          <!-- 1. Firebase Cloud Messaging Card -->
+          <section class="card">
+            <div class="card-header">
+              <h2>1. Firebase Cloud Messaging (FCM)</h2>
+              <span class="subtle">Sender ID: 483952186455</span>
+            </div>
+
+            <div class="field">
+              <label for="vapidInput">
+                Web Push VAPID Key (Optional — Firebase Console &rarr; Project Settings &rarr; Cloud Messaging &rarr; Web Push certificates)
+              </label>
+              <input
+                id="vapidInput"
+                class="mono"
+                type="text"
+                placeholder="BExxx... (leave empty to use Firebase default key)"
+              />
+            </div>
+
+            <div class="btn-row">
+              <button id="btnEnableFcm" type="button">
+                Enable Push &amp; Get FCM Token
+              </button>
+              <button id="btnCopyToken" class="secondary" type="button" disabled>
+                Copy Token
+              </button>
+              <button id="btnDeleteToken" class="danger" type="button" disabled>
+                Revoke Token
+              </button>
+            </div>
+
+            <div id="fcmTokenBox" class="token-box">
+              Click "Enable Push &amp; Get FCM Token" to request browser permission and register this device with Firebase.
+            </div>
+
+            <div class="field" style="margin-top: 12px; margin-bottom: 0">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer">
+                <input
+                  id="showSystemOnForeground"
+                  type="checkbox"
+                  checked
+                  style="width: auto"
+                />
+                Also trigger OS/Browser system popup when tab is in foreground
+              </label>
+            </div>
+
+            <div class="steps-guide">
+              <strong>Quick test from Firebase Console:</strong>
+              <ol>
+                <li>Click <strong>Enable Push &amp; Get FCM Token</strong> above and copy the token.</li>
+                <li>
+                  Open Firebase Console &rarr; <strong>social-media-9820a</strong> &rarr;
+                  <strong>Messaging</strong> &rarr; <strong>New campaign (Notifications)</strong>.
+                </li>
+                <li>Enter a title &amp; text, click <strong>Send test message</strong>, paste your FCM token, and hit <strong>Test</strong>.</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- 2. Local Push Simulator -->
+          <section class="card">
+            <div class="card-header">
+              <h2>2. Local Notification Simulator</h2>
+              <span class="subtle">Instant UI + Browser popup check</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="simTitle">Notification Title</label>
+                <input id="simTitle" type="text" value="New Friend Request" />
+              </div>
+              <div class="field">
+                <label for="simBody">Notification Body</label>
+                <input
+                  id="simBody"
+                  type="text"
+                  value="Sara sent you a friend request"
+                />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="btnSimulatePush" class="success" type="button">
+                Simulate Notification Now
+              </button>
+            </div>
+          </section>
+
+          <!-- 3. Backend Auth & Notification API Runner -->
+          <section class="card">
+            <div class="card-header">
+              <h2>3. Backend Auth &amp; API Tester</h2>
+              <span class="subtle">Test `/auth`, `/user`, `/post`, `/notification`</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="apiBaseInput">Backend Base URL</label>
+                <input
+                  id="apiBaseInput"
+                  class="mono"
+                  type="text"
+                  value="http://localhost:3000"
+                />
+              </div>
+              <div class="field">
+                <label for="langSelect">Accept-Language</label>
+                <select id="langSelect">
+                  <option value="en">English (en)</option>
+                  <option value="ar">العربية (ar)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="loginEmail">Login Email (`POST /auth/login`)</label>
+                <input
+                  id="loginEmail"
+                  type="email"
+                  placeholder="user@example.com"
+                />
+              </div>
+              <div class="field">
+                <label for="loginPassword">Password</label>
+                <input
+                  id="loginPassword"
+                  type="password"
+                  placeholder="••••••••"
+                />
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 12px">
+              <button id="btnLogin" type="button">Login &amp; Save JWT</button>
+              <button id="btnCheckMe" class="secondary" type="button">
+                Verify `/user/me`
+              </button>
+              <button id="btnClearJwt" class="danger" type="button">
+                Clear JWT
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="jwtInput">Bearer Access Token</label>
+              <input
+                id="jwtInput"
+                class="mono"
+                type="text"
+                placeholder="eyJhbGciOi..."
+              />
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0" />
+
+            <div class="btn-row" style="margin-bottom: 12px">
+              <button id="btnPresetRegisterToken" class="secondary" type="button">
+                Preset: Send FCM Token
+              </button>
+              <button id="btnPresetListNotifs" class="secondary" type="button">
+                Preset: GET /notification
+              </button>
+              <button id="btnPresetReadAll" class="secondary" type="button">
+                Preset: Mark All Read
+              </button>
+            </div>
+
+            <div class="field-row" style="grid-template-columns: 120px 1fr">
+              <div class="field">
+                <label for="apiMethod">Method</label>
+                <select id="apiMethod">
+                  <option value="GET">GET</option>
+                  <option value="POST" selected>POST</option>
+                  <option value="PATCH">PATCH</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="apiPath">Endpoint Path</label>
+                <input
+                  id="apiPath"
+                  class="mono"
+                  type="text"
+                  value="/notification/token"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="apiBody">JSON Body (for POST / PATCH / DELETE)</label>
+              <textarea
+                id="apiBody"
+                class="mono"
+                rows="3"
+                placeholder='{"fcmToken": "..."}'
+              ></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button id="btnSendApi" type="button">Send API Request</button>
+            </div>
+
+            <pre id="apiResponseBox" class="payload" style="margin-top: 12px; max-height: 180px">
+// API responses will appear here</pre
+            >
+          </section>
+        </div>
+
+        <!-- Right Column: Live Notification Stream -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Notification Stream</h2>
+              <span id="feedCount" class="subtle">0 events</span>
+            </div>
+            <button id="btnClearFeed" class="secondary" type="button">
+              Clear Stream
+            </button>
+          </div>
+
+          <div id="feedList" class="feed-list">
+            <div class="empty-state">
+              Waiting for push or API notifications...<br />
+              <span style="font-size: 0.78rem">
+                Enable FCM above or click "Simulate Notification Now" to test immediately.
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastStack" class="toast-stack"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
