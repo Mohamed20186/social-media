@@ -5,6 +5,7 @@ import type {
   LANG_ENUM,
   ROLE_ENUM,
 } from "../../common/enum";
+import type { IFcmDeviceToken } from "./notification.interface";
 
 export interface IUser {
   firstName: string;
@@ -37,6 +38,7 @@ export interface IUser {
   postsCount: number;
 
   tokenVersion: number;
+  fcmTokens?: IFcmDeviceToken[];
 
   createdAt: Date;
   updatedAt: Date;

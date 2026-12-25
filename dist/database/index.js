@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.buildFriendshipPairKey = exports.User = exports.Post = exports.Friendship = void 0;
+exports.buildFriendshipPairKey = exports.User = exports.Post = exports.Notification = exports.Friendship = void 0;
 var model_1 = require("./model");
 Object.defineProperty(exports, "Friendship", { enumerable: true, get: function () { return model_1.Friendship; } });
+Object.defineProperty(exports, "Notification", { enumerable: true, get: function () { return model_1.Notification; } });
 Object.defineProperty(exports, "Post", { enumerable: true, get: function () { return model_1.Post; } });
 Object.defineProperty(exports, "User", { enumerable: true, get: function () { return model_1.User; } });
 Object.defineProperty(exports, "buildFriendshipPairKey", { enumerable: true, get: function () { return model_1.buildFriendshipPairKey; } });

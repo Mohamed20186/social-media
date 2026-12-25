@@ -68,6 +68,7 @@ app.get("/health",(req:Request,res:Response,next:NextFunction)=>{
 app.use("/auth",routers.authenticationRouter)
 app.use("/user",routers.userRouter)
 app.use("/post",routers.postRouter)
+app.use("/notification",routers.notificationRouter)
 
 app.use(errorHandlerMiddleware)
 export default app

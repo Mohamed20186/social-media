@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.i18next = exports.UPLOAD_DIR = exports.TOKEN_ALGORITHM = exports.REFRESH_EXPIRES_IN = exports.REDIS_URI = exports.PORT = exports.ORIGIN = exports.MAX_FILE_SIZE_MB = exports.JWT_REFRESH_USER_SECRET = exports.JWT_REFRESH_ADMIN_SECRET = exports.JWT_ACCESS_USER_SECRET = exports.JWT_ACCESS_ADMIN_SECRET = exports.ENC_KEY = exports.EMAIL_USER = exports.EMAIL_PASS = exports.DB_URL = exports.BCRYPT_SALT_ROUNDS = exports.AWS_SECRET_ACCESS_KEY = exports.AWS_S3_PUBLIC_BASE_URL = exports.AWS_S3_PRESIGNED_EXPIRES_IN = exports.AWS_S3_KEY_PREFIX = exports.AWS_S3_BUCKET_NAME = exports.AWS_REGION = exports.AWS_ACCESS_KEY_ID = exports.ALGORITHM = exports.ACCESS_EXPIRES_IN = void 0;
+exports.i18next = exports.UPLOAD_DIR = exports.TOKEN_ALGORITHM = exports.REFRESH_EXPIRES_IN = exports.REDIS_URI = exports.PORT = exports.ORIGIN = exports.MAX_FILE_SIZE_MB = exports.JWT_REFRESH_USER_SECRET = exports.JWT_REFRESH_ADMIN_SECRET = exports.JWT_ACCESS_USER_SECRET = exports.JWT_ACCESS_ADMIN_SECRET = exports.FIREBASE_SERVICE_ACCOUNT_PATH = exports.FIREBASE_PROJECT_ID = exports.FIREBASE_PRIVATE_KEY = exports.FIREBASE_CLIENT_EMAIL = exports.ENC_KEY = exports.EMAIL_USER = exports.EMAIL_PASS = exports.DB_URL = exports.BCRYPT_SALT_ROUNDS = exports.AWS_SECRET_ACCESS_KEY = exports.AWS_S3_PUBLIC_BASE_URL = exports.AWS_S3_PRESIGNED_EXPIRES_IN = exports.AWS_S3_KEY_PREFIX = exports.AWS_S3_BUCKET_NAME = exports.AWS_REGION = exports.AWS_ACCESS_KEY_ID = exports.ALGORITHM = exports.ACCESS_EXPIRES_IN = void 0;
 var config_service_1 = require("./config.service");
 Object.defineProperty(exports, "ACCESS_EXPIRES_IN", { enumerable: true, get: function () { return config_service_1.ACCESS_EXPIRES_IN; } });
 Object.defineProperty(exports, "ALGORITHM", { enumerable: true, get: function () { return config_service_1.ALGORITHM; } });
@@ -19,6 +19,10 @@ Object.defineProperty(exports, "DB_URL", { enumerable: true, get: function () { 
 Object.defineProperty(exports, "EMAIL_PASS", { enumerable: true, get: function () { return config_service_1.EMAIL_PASS; } });
 Object.defineProperty(exports, "EMAIL_USER", { enumerable: true, get: function () { return config_service_1.EMAIL_USER; } });
 Object.defineProperty(exports, "ENC_KEY", { enumerable: true, get: function () { return config_service_1.ENC_KEY; } });
+Object.defineProperty(exports, "FIREBASE_CLIENT_EMAIL", { enumerable: true, get: function () { return config_service_1.FIREBASE_CLIENT_EMAIL; } });
+Object.defineProperty(exports, "FIREBASE_PRIVATE_KEY", { enumerable: true, get: function () { return config_service_1.FIREBASE_PRIVATE_KEY; } });
+Object.defineProperty(exports, "FIREBASE_PROJECT_ID", { enumerable: true, get: function () { return config_service_1.FIREBASE_PROJECT_ID; } });
+Object.defineProperty(exports, "FIREBASE_SERVICE_ACCOUNT_PATH", { enumerable: true, get: function () { return config_service_1.FIREBASE_SERVICE_ACCOUNT_PATH; } });
 Object.defineProperty(exports, "JWT_ACCESS_ADMIN_SECRET", { enumerable: true, get: function () { return config_service_1.JWT_ACCESS_ADMIN_SECRET; } });
 Object.defineProperty(exports, "JWT_ACCESS_USER_SECRET", { enumerable: true, get: function () { return config_service_1.JWT_ACCESS_USER_SECRET; } });
 Object.defineProperty(exports, "JWT_REFRESH_ADMIN_SECRET", { enumerable: true, get: function () { return config_service_1.JWT_REFRESH_ADMIN_SECRET; } });

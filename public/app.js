@@ -76,6 +76,7 @@ const ui = {
   apiBody: el("apiBody"),
   btnSendApi: el("btnSendApi"),
   btnPresetRegisterToken: el("btnPresetRegisterToken"),
+  btnPresetSendTest: el("btnPresetSendTest"),
   btnPresetListNotifs: el("btnPresetListNotifs"),
   btnPresetReadAll: el("btnPresetReadAll"),
   apiResponseBox: el("apiResponseBox"),
@@ -612,6 +613,21 @@ const bindEvents = () => {
     ui.apiPath.value = "/notification/token";
     ui.apiBody.value = JSON.stringify(
       { fcmToken, platform: "web" },
+      null,
+      2,
+    );
+  });
+
+  ui.btnPresetSendTest?.addEventListener("click", () => {
+    const fcmToken = localStorage.getItem(STORAGE_KEYS.fcmToken) || undefined;
+    ui.apiMethod.value = "POST";
+    ui.apiPath.value = "/notification/test";
+    ui.apiBody.value = JSON.stringify(
+      {
+        title: "Real Firebase Admin Push!",
+        body: "Sent from Express backend via Firebase Admin SDK",
+        ...(fcmToken ? { fcmToken } : {}),
+      },
       null,
       2,
     );

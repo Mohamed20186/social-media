@@ -31,6 +31,11 @@ import {
   uploadFiles,
 } from "../../common/service/cloud.service";
 import {
+  notifyPostLiked,
+  notifyPostMentions,
+  notifyPostShared,
+} from "../../common/service/notification.service";
+import {
   AWS_ACCESS_KEY_ID,
   AWS_REGION,
   AWS_S3_BUCKET_NAME,
@@ -481,6 +486,17 @@ export class PostService {
 
       await postRepository.adjustUserPostsCount(viewer.id, 1);
 
+      if (validMentions.length > 0) {
+        void notifyPostMentions({
+          mentionedUserIds: validMentions,
+          actorId: viewer.id,
+          postId: created.id,
+          postContent: trimmedContent,
+        }).catch((err) =>
+          console.error("post: failed to dispatch mention notifications", err),
+        );
+      }
+
       return await this.serializeSinglePost(created, viewer);
     } catch (error) {
       await cleanupPostAttachments(attachments);
@@ -548,6 +564,26 @@ export class PostService {
       postRepository.adjustSharesCount(rootSharedId, 1),
       postRepository.adjustUserPostsCount(viewer.id, 1),
     ]);
+
+    void notifyPostShared({
+      postAuthorId: targetAuthor.id,
+      actorId: viewer.id,
+      originalPostId: String(rootSharedId),
+      sharedPostId: shared.id,
+    }).catch((err) =>
+      console.error("post: failed to dispatch share notification", err),
+    );
+
+    if (validMentions.length > 0) {
+      void notifyPostMentions({
+        mentionedUserIds: validMentions,
+        actorId: viewer.id,
+        postId: shared.id,
+        postContent: trimmedContent,
+      }).catch((err) =>
+        console.error("post: failed to dispatch mention notifications", err),
+      );
+    }
 
     return await this.serializeSinglePost(shared, viewer);
   }
@@ -1095,7 +1131,22 @@ export class PostService {
 
     await this.assertCanViewPost(post, viewer);
 
-    const { likesCount } = await postRepository.addLike(postId, viewer.id);
+    const { changed, likesCount } = await postRepository.addLike(
+      postId,
+      viewer.id,
+    );
+
+    if (changed) {
+      const author = extractAuthorInfo(post.author);
+      void notifyPostLiked({
+        postAuthorId: author.id,
+        actorId: viewer.id,
+        postId,
+        postContent: post.content,
+      }).catch((err) =>
+        console.error("post: failed to dispatch like notification", err),
+      );
+    }
 
     return { liked: true, likesCount };
   }
@@ -1142,7 +1193,23 @@ export class PostService {
       return { liked: false, likesCount };
     }
 
-    const { likesCount } = await postRepository.addLike(postId, viewer.id);
+    const { changed, likesCount } = await postRepository.addLike(
+      postId,
+      viewer.id,
+    );
+
+    if (changed) {
+      const author = extractAuthorInfo(post.author);
+      void notifyPostLiked({
+        postAuthorId: author.id,
+        actorId: viewer.id,
+        postId,
+        postContent: post.content,
+      }).catch((err) =>
+        console.error("post: failed to dispatch like notification", err),
+      );
+    }
+
     return { liked: true, likesCount };
   }
 

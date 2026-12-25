@@ -39,6 +39,14 @@ export const AWS_S3_PUBLIC_BASE_URL: string | undefined = process.env.AWS_S3_PUB
 const parsedS3ExpiresIn: number = Number(process.env.AWS_S3_PRESIGNED_EXPIRES_IN || 3600);
 export const AWS_S3_PRESIGNED_EXPIRES_IN: number =
   Number.isFinite(parsedS3ExpiresIn) && parsedS3ExpiresIn > 0 ? parsedS3ExpiresIn : 3600;
+export const FIREBASE_SERVICE_ACCOUNT_PATH: string | undefined =
+  process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+export const FIREBASE_PROJECT_ID: string | undefined =
+  process.env.FIREBASE_PROJECT_ID;
+export const FIREBASE_CLIENT_EMAIL: string | undefined =
+  process.env.FIREBASE_CLIENT_EMAIL;
+export const FIREBASE_PRIVATE_KEY: string | undefined =
+  process.env.FIREBASE_PRIVATE_KEY;
 export const ORIGIN: string[] = (process.env.ORIGIN || "")
   .split(",")
   .map((o) => o.trim())

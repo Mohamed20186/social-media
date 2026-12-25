@@ -7,11 +7,37 @@ import {
   ROLE_ENUM,
 } from "../../common/enum";
 import { IUser, IUserDocument } from "../../common/interface/user.interface";
+import type { IFcmDeviceToken } from "../../common/interface/notification.interface";
 import { hashPassword } from "../../common/security/hash";
 import { sendWelcomeMail } from "../../common/service/mail.service";
 
 const enumValues = (source: object): number[] =>
   Object.values(source).filter((value): value is number => typeof value === "number");
+
+const fcmDeviceTokenSchema = new mongoose.Schema<IFcmDeviceToken>(
+  {
+    token: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    platform: {
+      type: String,
+      enum: ["web", "android", "ios"],
+      default: "web",
+    },
+    userAgent: {
+      type: String,
+      trim: true,
+      maxlength: 300,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false },
+);
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -204,6 +230,12 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
       type: Number,
       default: 0,
     },
+
+    fcmTokens: {
+      type: [fcmDeviceTokenSchema],
+      default: [],
+      select: false,
+    },
   },
   {
     timestamps: true,
@@ -215,6 +247,7 @@ const userSchema: mongoose.Schema<IUser> = new mongoose.Schema<IUser>(
       versionKey: false,
       transform: (_doc, ret) => {
         delete (ret as { password?: string }).password;
+        delete (ret as { fcmTokens?: unknown }).fcmTokens;
         return ret;
       },
     },

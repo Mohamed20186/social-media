@@ -31,6 +31,11 @@ import {
   uploadFile,
 } from "../../common/service/cloud.service";
 import {
+  notifyFriendAccepted,
+  notifyFriendRequest,
+  notifyNewFollower,
+} from "../../common/service/notification.service";
+import {
   AWS_ACCESS_KEY_ID,
   AWS_REGION,
   AWS_S3_BUCKET_NAME,
@@ -763,6 +768,13 @@ export class UserService {
           1,
         );
 
+        void notifyFriendAccepted({
+          requesterId: targetUserId,
+          actorId: viewerId,
+        }).catch((err) =>
+          console.error("user: failed to dispatch friend accepted notification", err),
+        );
+
         return { state: "accepted", friendship: existing.toJSON() };
       }
 
@@ -781,9 +793,21 @@ export class UserService {
           targetUserId,
           1,
         );
+        void notifyNewFollower({
+          recipientId: targetUserId,
+          actorId: viewerId,
+        }).catch((err) =>
+          console.error("user: failed to dispatch follower notification", err),
+        );
         return { state: "accepted", friendship: existing.toJSON() };
       }
 
+      void notifyFriendRequest({
+        recipientId: targetUserId,
+        actorId: viewerId,
+      }).catch((err) =>
+        console.error("user: failed to dispatch friend request notification", err),
+      );
       return { state: "pending", friendship: existing.toJSON() };
     }
 
@@ -803,9 +827,21 @@ export class UserService {
         targetUserId,
         1,
       );
+      void notifyNewFollower({
+        recipientId: targetUserId,
+        actorId: viewerId,
+      }).catch((err) =>
+        console.error("user: failed to dispatch follower notification", err),
+      );
       return { state: "accepted", friendship: created.toJSON() };
     }
 
+    void notifyFriendRequest({
+      recipientId: targetUserId,
+      actorId: viewerId,
+    }).catch((err) =>
+      console.error("user: failed to dispatch friend request notification", err),
+    );
     return { state: "pending", friendship: created.toJSON() };
   }
 
@@ -837,6 +873,13 @@ export class UserService {
       viewerId,
       requesterUserId,
       1,
+    );
+
+    void notifyFriendAccepted({
+      requesterId: requesterUserId,
+      actorId: viewerId,
+    }).catch((err) =>
+      console.error("user: failed to dispatch friend accepted notification", err),
     );
 
     return existing.toJSON();
