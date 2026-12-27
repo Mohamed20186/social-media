@@ -58,6 +58,7 @@ export {
   notifyNewFollower,
   notifyPostLiked,
   notifyPostMentions,
+  notifyPostReacted,
   notifyPostShared,
   notifyUser,
   pruneInvalidTokens,

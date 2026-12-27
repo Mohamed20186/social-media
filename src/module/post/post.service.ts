@@ -6,8 +6,11 @@ import {
   ACCOUNT_STATUS_ENUM,
   FRIENDSHIP_STATUS_ENUM,
   POST_PRIVACY_ENUM,
+  REACTION_META,
+  REACTION_TYPE_ENUM,
   ROLE_ENUM,
   STORAGE_APPROACH_ENUM,
+  type ReactionLabel,
 } from "../../common/enum";
 import {
   BadRequestException,
@@ -31,7 +34,6 @@ import {
   uploadFiles,
 } from "../../common/service/cloud.service";
 import {
-  notifyPostLiked,
   notifyPostMentions,
   notifyPostShared,
 } from "../../common/service/notification.service";
@@ -48,6 +50,8 @@ import {
   type PaginatedResult,
   type ViewerRelationshipContext,
 } from "../../repository/post.repository";
+import { reactionRepository } from "../../repository/reaction.repository";
+import { reactionService } from "../reaction/reaction.service";
 
 const LOCAL_MIME_EXTENSIONS: Readonly<Record<string, string>> = {
   "image/jpeg": ".jpg",
@@ -93,6 +97,11 @@ export interface UpdatePostInput {
 
 export interface SerializedPost extends Record<string, unknown> {
   isLiked: boolean;
+  viewerReaction: {
+    type: REACTION_TYPE_ENUM;
+    label: ReactionLabel;
+    emoji: string;
+  } | null;
   isSaved: boolean;
   isOwner: boolean;
   sharedPostUnavailable?: boolean;
@@ -369,11 +378,11 @@ export class PostService {
       return [];
     }
 
-    const [interactions, context] = await Promise.all([
-      postRepository.getViewerInteractions(
-        posts.map((post) => post._id),
-        viewer.id,
-      ),
+    const postIds = posts.map((post) => post._id);
+
+    const [interactions, reactionsMap, context] = await Promise.all([
+      postRepository.getViewerInteractions(postIds, viewer.id),
+      reactionRepository.getViewerPostReactionsMap(postIds, viewer.id),
       relationshipContext
         ? Promise.resolve(relationshipContext)
         : postRepository.getViewerRelationshipContext(viewer.id),
@@ -389,12 +398,24 @@ export class PostService {
         viewer,
         context,
       );
+      const reactionType = reactionsMap.get(id);
+      const reactionMeta =
+        reactionType !== undefined ? REACTION_META[reactionType] : undefined;
+      const viewerReaction =
+        reactionType !== undefined && reactionMeta
+          ? {
+              type: reactionType,
+              label: reactionMeta.label,
+              emoji: reactionMeta.emoji,
+            }
+          : null;
 
       return {
         ...plain,
         ...(hadSharedRef ? { sharedPost } : {}),
         ...(unavailable ? { sharedPostUnavailable: true } : {}),
-        isLiked: interactions.likedIds.has(id),
+        viewerReaction,
+        isLiked: viewerReaction !== null || interactions.likedIds.has(id),
         isSaved: interactions.savedIds.has(id),
         isOwner: author.id === viewer.id,
       };
@@ -1123,32 +1144,14 @@ export class PostService {
     viewer: ViewerActor;
     postId: string;
   }): Promise<{ liked: true; likesCount: number }> {
-    const post = await postRepository.findPostById(postId);
-
-    if (!post) {
-      throw new NotFoundException("post:not_found");
-    }
-
-    await this.assertCanViewPost(post, viewer);
-
-    const { changed, likesCount } = await postRepository.addLike(
+    const res = await reactionService.reactToPost({
+      viewer,
       postId,
-      viewer.id,
-    );
+      type: REACTION_TYPE_ENUM.LIKE,
+      toggleIfSame: false,
+    });
 
-    if (changed) {
-      const author = extractAuthorInfo(post.author);
-      void notifyPostLiked({
-        postAuthorId: author.id,
-        actorId: viewer.id,
-        postId,
-        postContent: post.content,
-      }).catch((err) =>
-        console.error("post: failed to dispatch like notification", err),
-      );
-    }
-
-    return { liked: true, likesCount };
+    return { liked: true, likesCount: res.reactionsCount };
   }
 
   async unlikePost({
@@ -1158,17 +1161,12 @@ export class PostService {
     viewer: ViewerActor;
     postId: string;
   }): Promise<{ liked: false; likesCount: number }> {
-    const post = await postRepository.findPostById(postId);
+    const res = await reactionService.removePostReaction({
+      viewer,
+      postId,
+    });
 
-    if (!post) {
-      throw new NotFoundException("post:not_found");
-    }
-
-    await this.assertCanViewPost(post, viewer);
-
-    const { likesCount } = await postRepository.removeLike(postId, viewer.id);
-
-    return { liked: false, likesCount };
+    return { liked: false, likesCount: res.reactionsCount };
   }
 
   async toggleLike({
@@ -1178,39 +1176,28 @@ export class PostService {
     viewer: ViewerActor;
     postId: string;
   }): Promise<{ liked: boolean; likesCount: number }> {
-    const post = await postRepository.findPostById(postId);
-
-    if (!post) {
-      throw new NotFoundException("post:not_found");
-    }
-
-    await this.assertCanViewPost(post, viewer);
-
-    const alreadyLiked = await postRepository.hasUserLiked(postId, viewer.id);
-
-    if (alreadyLiked) {
-      const { likesCount } = await postRepository.removeLike(postId, viewer.id);
-      return { liked: false, likesCount };
-    }
-
-    const { changed, likesCount } = await postRepository.addLike(
-      postId,
+    const existingMap = await reactionRepository.getViewerPostReactionsMap(
+      [postId],
       viewer.id,
     );
 
-    if (changed) {
-      const author = extractAuthorInfo(post.author);
-      void notifyPostLiked({
-        postAuthorId: author.id,
-        actorId: viewer.id,
+    if (existingMap.has(postId)) {
+      const removed = await reactionService.removePostReaction({
+        viewer,
         postId,
-        postContent: post.content,
-      }).catch((err) =>
-        console.error("post: failed to dispatch like notification", err),
-      );
+      });
+
+      return { liked: false, likesCount: removed.reactionsCount };
     }
 
-    return { liked: true, likesCount };
+    const added = await reactionService.reactToPost({
+      viewer,
+      postId,
+      type: REACTION_TYPE_ENUM.LIKE,
+      toggleIfSame: false,
+    });
+
+    return { liked: true, likesCount: added.reactionsCount };
   }
 
   async getPostLikes({
@@ -1488,6 +1475,7 @@ export class PostService {
 
     await Promise.all([
       cleanupPostAttachments(attachments),
+      reactionRepository.deleteTargetReactions({ targetId: postId }),
       wasActive
         ? postRepository.adjustUserPostsCount(authorId, -1)
         : Promise.resolve(),

@@ -30,6 +30,11 @@
   "blocked_access": "You cannot view or interact with this content",
   "liked": "Post liked",
   "unliked": "Like removed",
+  "reaction_added": "Reaction added",
+  "reaction_updated": "Reaction updated",
+  "reaction_removed": "Reaction removed",
+  "reactions_fetched": "Reactions fetched",
+  "invalid_reaction": "Invalid reaction type",
   "saved": "Post saved",
   "unsaved": "Post removed from saved",
   "shared": "Post shared"

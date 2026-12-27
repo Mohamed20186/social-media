@@ -6,3 +6,5 @@ export { Friendship, buildFriendshipPairKey } from "./friendship.model";
 export type { FriendshipDocument } from "./friendship.model";
 export { Notification } from "./notification.model";
 export type { NotificationDocument } from "./notification.model";
+export { Reaction } from "./reaction.model";
+export type { ReactionDocument } from "./reaction.model";

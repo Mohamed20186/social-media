@@ -30,6 +30,11 @@
   "blocked_access": "لا يمكنك عرض هذا المحتوى أو التفاعل معه",
   "liked": "تم الإعجاب",
   "unliked": "تم إلغاء الإعجاب",
+  "reaction_added": "تم إضافة التفاعل",
+  "reaction_updated": "تم تحديث التفاعل",
+  "reaction_removed": "تم إزالة التفاعل",
+  "reactions_fetched": "تم جلب التفاعلات",
+  "invalid_reaction": "نوع التفاعل غير صحيح",
   "saved": "تم حفظ البوست",
   "unsaved": "تم إزالة البوست من المحفوظات",
   "shared": "تم مشاركة البوست"

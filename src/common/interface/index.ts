@@ -8,3 +8,8 @@ export type {
   INotificationDocument,
   NotificationEntityType,
 } from "./notification.interface";
+export type {
+  IReaction,
+  IReactionDocument,
+  IReactionsSummary,
+} from "./reaction.interface";

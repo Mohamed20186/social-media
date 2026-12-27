@@ -1,7 +1,11 @@
 import mongoose from "mongoose";
 import type { InferSchemaType } from "mongoose";
 import { POST_PRIVACY_ENUM } from "../../common/enum";
-import type { IPost, IPostAttachment } from "../../common/interface/post.interface";
+import type {
+  IPost,
+  IPostAttachment,
+  IReactionsSummary,
+} from "../../common/interface";
 
 export const MAX_POST_CONTENT_LENGTH = 5000;
 export const MAX_POST_ATTACHMENTS = 10;
@@ -126,6 +130,36 @@ const postSchema: mongoose.Schema<IPost> = new mongoose.Schema<IPost>(
       type: Number,
       default: 0,
       min: 0,
+    },
+
+    reactionsCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    reactionsSummary: {
+      type: new mongoose.Schema<IReactionsSummary>(
+        {
+          like: { type: Number, default: 0, min: 0 },
+          love: { type: Number, default: 0, min: 0 },
+          care: { type: Number, default: 0, min: 0 },
+          haha: { type: Number, default: 0, min: 0 },
+          wow: { type: Number, default: 0, min: 0 },
+          sad: { type: Number, default: 0, min: 0 },
+          angry: { type: Number, default: 0, min: 0 },
+        },
+        { _id: false },
+      ),
+      default: () => ({
+        like: 0,
+        love: 0,
+        care: 0,
+        haha: 0,
+        wow: 0,
+        sad: 0,
+        angry: 0,
+      }),
     },
 
     commentsCount: {

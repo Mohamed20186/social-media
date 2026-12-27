@@ -24,6 +24,12 @@ import {
 } from "../../common/middleware/validation.middleware";
 import { makeTranslator, type Translator } from "../../common/utils";
 import { MAX_POST_ATTACHMENTS } from "../../database/model/post.model";
+import { reactionMessageKeyFor } from "../reaction/reaction.controller";
+import { reactionService } from "../reaction/reaction.service";
+import {
+  listPostReactionsSchema,
+  postReactionBodySchema,
+} from "../reaction/reaction.validation";
 import { postService, type ViewerActor } from "./post.service";
 import {
   archivedPostsQuerySchema,
@@ -487,6 +493,99 @@ postRouter.get(
     return {
       status: 200,
       message: translator(res)("post:likes_fetched"),
+      data: result,
+    };
+  }),
+);
+
+postRouter.patch(
+  "/:postId/reaction",
+  validationMiddleware(postReactionBodySchema),
+  responseFormatterMiddeware(async (req: Request, res: Response) => {
+    const { params, body } = getValidated<typeof postReactionBodySchema>(req);
+
+    const result = await reactionService.reactToPost({
+      viewer: currentViewer(req),
+      postId: params.postId,
+      type: body.type,
+      toggleIfSame: true,
+    });
+
+    return {
+      status: 200,
+      message: translator(res)(reactionMessageKeyFor(result.action)),
+      data: result,
+    };
+  }),
+);
+
+const setPostReactionHandler = responseFormatterMiddeware(
+  async (req: Request, res: Response) => {
+    const { params, body } = getValidated<typeof postReactionBodySchema>(req);
+
+    const result = await reactionService.reactToPost({
+      viewer: currentViewer(req),
+      postId: params.postId,
+      type: body.type,
+      toggleIfSame: false,
+    });
+
+    return {
+      status: result.action === "added" ? 201 : 200,
+      message: translator(res)(reactionMessageKeyFor(result.action)),
+      data: result,
+    };
+  },
+);
+
+postRouter.post(
+  "/:postId/reaction",
+  validationMiddleware(postReactionBodySchema),
+  setPostReactionHandler,
+);
+
+postRouter.put(
+  "/:postId/reaction",
+  validationMiddleware(postReactionBodySchema),
+  setPostReactionHandler,
+);
+
+postRouter.delete(
+  "/:postId/reaction",
+  validationMiddleware(postIdParamSchema),
+  responseFormatterMiddeware(async (req: Request, res: Response) => {
+    const { params } = getValidated<typeof postIdParamSchema>(req);
+
+    const result = await reactionService.removePostReaction({
+      viewer: currentViewer(req),
+      postId: params.postId,
+    });
+
+    return {
+      status: 200,
+      message: translator(res)("post:reaction_removed"),
+      data: result,
+    };
+  }),
+);
+
+postRouter.get(
+  "/:postId/reactions",
+  validationMiddleware(listPostReactionsSchema),
+  responseFormatterMiddeware(async (req: Request, res: Response) => {
+    const { params, query } = getValidated<typeof listPostReactionsSchema>(req);
+
+    const result = await reactionService.listPostReactions({
+      viewer: currentViewer(req),
+      postId: params.postId,
+      type: query.type,
+      page: query.page,
+      limit: query.limit,
+    });
+
+    return {
+      status: 200,
+      message: translator(res)("post:reactions_fetched"),
       data: result,
     };
   }),

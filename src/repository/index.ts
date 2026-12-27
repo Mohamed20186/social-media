@@ -14,3 +14,8 @@ export type {
   ViewerInteractionSets,
   ViewerRelationshipContext,
 } from "./post.repository";
+export { reactionRepository } from "./reaction.repository";
+export type {
+  PostReactionMutationResult,
+  ReactionMutationAction,
+} from "./reaction.repository";

@@ -1,5 +1,6 @@
 import type { HydratedDocument, Types } from "mongoose";
 import type { POST_PRIVACY_ENUM } from "../enum";
+import type { IReactionsSummary } from "./reaction.interface";
 
 export interface IPostAttachment {
   key: string;
@@ -25,6 +26,8 @@ export interface IPost {
   isPinned: boolean;
 
   likesCount: number;
+  reactionsCount: number;
+  reactionsSummary: IReactionsSummary;
   commentsCount: number;
   sharesCount: number;
 

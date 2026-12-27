@@ -18,6 +18,8 @@ import {
   FRIENDSHIP_STATUS_ENUM,
   LANG_ENUM,
   NOTIFICATION_TYPE_ENUM,
+  REACTION_META,
+  REACTION_TYPE_ENUM,
 } from "../enum";
 import {
   BadRequestException,
@@ -755,6 +757,64 @@ export const resolveActorSummary = async (
   };
 };
 
+export const notifyPostReacted = async ({
+  postAuthorId,
+  actorId,
+  postId,
+  reactionType,
+  postContent,
+}: {
+  postAuthorId: string;
+  actorId: string;
+  postId: string;
+  reactionType: REACTION_TYPE_ENUM;
+  postContent?: string | undefined;
+}): Promise<void> => {
+  if (postAuthorId === actorId) {
+    return;
+  }
+
+  const actor = await resolveActorSummary(actorId);
+
+  if (!actor) {
+    return;
+  }
+
+  const handle = formatActorHandle(actor);
+  const preview = truncatePreview(postContent);
+  const meta = REACTION_META[reactionType];
+
+  await notifyUser({
+    recipientId: postAuthorId,
+    senderId: actorId,
+    type:
+      reactionType === REACTION_TYPE_ENUM.LIKE
+        ? NOTIFICATION_TYPE_ENUM.POST_LIKE
+        : NOTIFICATION_TYPE_ENUM.POST_REACTION,
+    entityType: "post",
+    entityId: postId,
+    actionUrl: `/post/${postId}`,
+    metadata: {
+      reaction: meta.label,
+      emoji: meta.emoji,
+    },
+    localizedCopy: (lang) =>
+      lang === LANG_ENUM.AR
+        ? {
+            title: `${meta.emoji} تفاعل جديد على منشورك`,
+            body: preview
+              ? `تفاعل ${handle} بـ (${meta.arName} ${meta.emoji}) مع منشورك: "${preview}"`
+              : `تفاعل ${handle} بـ (${meta.arName} ${meta.emoji}) مع منشورك`,
+          }
+        : {
+            title: `${meta.emoji} New reaction on your post`,
+            body: preview
+              ? `${handle} reacted with ${meta.enName} (${meta.emoji}) to: "${preview}"`
+              : `${handle} reacted with ${meta.enName} (${meta.emoji}) to your post`,
+          },
+  });
+};
+
 export const notifyPostLiked = async ({
   postAuthorId,
   actorId,
@@ -1201,6 +1261,7 @@ export const notificationService = {
   subscribeToTopic,
   unsubscribeFromTopic,
   notifyUser,
+  notifyPostReacted,
   notifyPostLiked,
   notifyPostShared,
   notifyPostMentions,
