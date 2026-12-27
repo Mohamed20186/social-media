@@ -757,6 +757,95 @@ export const resolveActorSummary = async (
   };
 };
 
+export const notifyCommentCreated = async ({
+  postAuthorId,
+  parentCommentAuthorId,
+  actorId,
+  postId,
+  commentId,
+  commentContent,
+}: {
+  postAuthorId: string;
+  parentCommentAuthorId?: string | undefined;
+  actorId: string;
+  postId: string;
+  commentId: string;
+  commentContent: string;
+}): Promise<void> => {
+  const recipients = new Map<string, "reply" | "post">();
+
+  if (parentCommentAuthorId && parentCommentAuthorId !== actorId) {
+    recipients.set(parentCommentAuthorId, "reply");
+  }
+
+  if (postAuthorId !== actorId && !recipients.has(postAuthorId)) {
+    recipients.set(postAuthorId, "post");
+  }
+
+  if (recipients.size === 0) {
+    return;
+  }
+
+  const actor = await resolveActorSummary(actorId);
+
+  if (!actor) {
+    return;
+  }
+
+  const handle = formatActorHandle(actor);
+  const preview = truncatePreview(commentContent);
+
+  await Promise.allSettled(
+    Array.from(recipients.entries()).map(([recipientId, reason]) =>
+      notifyUser({
+        recipientId,
+        senderId: actorId,
+        type: NOTIFICATION_TYPE_ENUM.POST_COMMENT,
+        entityType: "comment",
+        entityId: commentId,
+        actionUrl: `/post/${postId}`,
+        metadata: {
+          postId,
+          commentId,
+          kind: reason,
+        },
+        deduplicateWindowSeconds: 0,
+        localizedCopy: (lang) => {
+          if (reason === "reply") {
+            return lang === LANG_ENUM.AR
+              ? {
+                  title: "رد جديد على تعليقك",
+                  body: preview
+                    ? `رد ${handle} على تعليقك: "${preview}"`
+                    : `رد ${handle} على تعليقك`,
+                }
+              : {
+                  title: "New reply to your comment",
+                  body: preview
+                    ? `${handle} replied to your comment: "${preview}"`
+                    : `${handle} replied to your comment`,
+                };
+          }
+
+          return lang === LANG_ENUM.AR
+            ? {
+                title: "تعليق جديد على منشورك",
+                body: preview
+                  ? `علّق ${handle} على منشورك: "${preview}"`
+                  : `علّق ${handle} على منشورك`,
+              }
+            : {
+                title: "New comment on your post",
+                body: preview
+                  ? `${handle} commented on your post: "${preview}"`
+                  : `${handle} commented on your post`,
+              };
+        },
+      }),
+    ),
+  );
+};
+
 export const notifyPostReacted = async ({
   postAuthorId,
   actorId,
@@ -1261,6 +1350,7 @@ export const notificationService = {
   subscribeToTopic,
   unsubscribeFromTopic,
   notifyUser,
+  notifyCommentCreated,
   notifyPostReacted,
   notifyPostLiked,
   notifyPostShared,

@@ -3,9 +3,18 @@
   "updated": "Comment updated",
   "deleted": "Comment deleted",
   "fetched": "Comments fetched",
+  "replies_fetched": "Replies fetched",
   "not_found": "Comment not found",
   "not_owner": "You are not the owner of this comment",
   "reply_created": "Reply added",
   "reply_not_found": "Reply not found",
-  "comment_too_long": "Comment must be at most {max} characters"
+  "content_required": "Comment content is required",
+  "comment_too_long": "Comment must be at most {{max}} characters",
+  "max_mentions": "A comment can mention at most {{max}} users",
+  "comments_disabled": "Comments are disabled for this post",
+  "nested_reply_not_allowed": "Replies to a reply are not allowed",
+  "parent_post_mismatch": "Parent comment does not belong to this post",
+  "comment_frozen": "This comment is frozen",
+  "comment_deleted": "This comment has been deleted",
+  "already_deleted": "Comment is already deleted"
 }

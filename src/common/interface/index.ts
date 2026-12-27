@@ -13,3 +13,4 @@ export type {
   IReactionDocument,
   IReactionsSummary,
 } from "./reaction.interface";
+export type { IComment, ICommentDocument } from "./comment.interface";

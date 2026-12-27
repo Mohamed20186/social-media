@@ -45,6 +45,7 @@ import {
   UPLOAD_DIR,
 } from "../../config";
 import { MAX_POST_ATTACHMENTS } from "../../database/model/post.model";
+import { commentRepository } from "../../repository/comment.repository";
 import {
   postRepository,
   type PaginatedResult,
@@ -258,7 +259,7 @@ const cleanupPostAttachments = async (
 };
 
 export class PostService {
-  private async assertCanViewPost(
+  public async assertCanViewPost(
     post: IPostDocument,
     viewer: ViewerActor,
     options: { allowInactiveForOwner?: boolean } = {},
@@ -1476,6 +1477,7 @@ export class PostService {
     await Promise.all([
       cleanupPostAttachments(attachments),
       reactionRepository.deleteTargetReactions({ targetId: postId }),
+      commentRepository.deleteCommentsByPostId(postId),
       wasActive
         ? postRepository.adjustUserPostsCount(authorId, -1)
         : Promise.resolve(),

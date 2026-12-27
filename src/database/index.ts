@@ -1,4 +1,5 @@
 export {
+  Comment,
   Friendship,
   Notification,
   Post,
@@ -7,6 +8,7 @@ export {
   buildFriendshipPairKey,
 } from "./model";
 export type {
+  CommentDocument,
   FriendshipDocument,
   NotificationDocument,
   PostDocument,

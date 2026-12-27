@@ -3,9 +3,18 @@
   "updated": "تم تحديث التعليق",
   "deleted": "تم حذف التعليق",
   "fetched": "تم جلب التعليقات",
+  "replies_fetched": "تم جلب الردود",
   "not_found": "التعليق غير موجود",
   "not_owner": "إنت مش صاحب التعليق ده",
   "reply_created": "تم إضافة الرد",
   "reply_not_found": "الرد غير موجود",
-  "comment_too_long": "التعليق لازم ميزيدش عن {max} حرف"
+  "content_required": "محتوى التعليق مطلوب",
+  "comment_too_long": "التعليق لازم ميزيدش عن {{max}} حرف",
+  "max_mentions": "التعليق يقبل الإشارة لـ {{max}} مستخدمين بحد أقصى",
+  "comments_disabled": "التعليقات مقفولة على البوست ده",
+  "nested_reply_not_allowed": "لا يمكن الرد على رد فرعي",
+  "parent_post_mismatch": "التعليق الأصلي لا ينتمي لهذا البوست",
+  "comment_frozen": "هذا التعليق مجمّد",
+  "comment_deleted": "تم حذف هذا التعليق",
+  "already_deleted": "التعليق محذوف بالفعل"
 }

@@ -80,6 +80,8 @@ app.use("/auth", routers.authenticationRouter);
 app.use("/user", routers.userRouter);
 app.use("/post", routers.postRouter);
 app.use("/notification", routers.notificationRouter);
+app.use("/reaction", routers.reactionRouter);
+app.use("/comment", routers.commentRouter);
 app.use(common_1.errorHandlerMiddleware);
 exports.default = app;
 //# sourceMappingURL=server.js.map

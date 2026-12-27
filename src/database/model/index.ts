@@ -8,3 +8,5 @@ export { Notification } from "./notification.model";
 export type { NotificationDocument } from "./notification.model";
 export { Reaction } from "./reaction.model";
 export type { ReactionDocument } from "./reaction.model";
+export { Comment } from "./comment.model";
+export type { CommentDocument } from "./comment.model";

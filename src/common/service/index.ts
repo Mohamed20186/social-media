@@ -53,6 +53,7 @@ export {
   markAllNotificationsRead,
   markNotificationRead,
   notificationService,
+  notifyCommentCreated,
   notifyFriendAccepted,
   notifyFriendRequest,
   notifyNewFollower,

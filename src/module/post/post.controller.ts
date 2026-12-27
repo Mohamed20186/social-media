@@ -24,6 +24,10 @@ import {
 } from "../../common/middleware/validation.middleware";
 import { makeTranslator, type Translator } from "../../common/utils";
 import { MAX_POST_ATTACHMENTS } from "../../database/model/post.model";
+import {
+  createPostCommentMiddlewares,
+  listPostCommentsMiddlewares,
+} from "../comment/comment.controller";
 import { reactionMessageKeyFor } from "../reaction/reaction.controller";
 import { reactionService } from "../reaction/reaction.service";
 import {
@@ -352,6 +356,10 @@ postRouter.patch(
     };
   }),
 );
+
+postRouter.post("/:postId/comments", ...createPostCommentMiddlewares);
+
+postRouter.get("/:postId/comments", ...listPostCommentsMiddlewares);
 
 postRouter.patch(
   "/:postId/comments",

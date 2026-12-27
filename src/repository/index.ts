@@ -19,3 +19,5 @@ export type {
   PostReactionMutationResult,
   ReactionMutationAction,
 } from "./reaction.repository";
+export { COMMENT_USER_SELECT, commentRepository } from "./comment.repository";
+export type { CommentSortOption } from "./comment.repository";
