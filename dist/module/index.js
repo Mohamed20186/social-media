@@ -20,4 +20,5 @@ __exportStar(require("./post"), exports);
 __exportStar(require("./notification"), exports);
 __exportStar(require("./reaction"), exports);
 __exportStar(require("./comment"), exports);
+__exportStar(require("./story"), exports);
 //# sourceMappingURL=index.js.map

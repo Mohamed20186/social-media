@@ -1,0 +1,20 @@
+{
+  "created": "Story created",
+  "deleted": "Story deleted",
+  "fetched": "Story fetched",
+  "list_fetched": "Stories fetched",
+  "tray_fetched": "Story tray fetched",
+  "viewed": "Story view recorded",
+  "viewers_fetched": "Story viewers fetched",
+  "not_found": "Story not found",
+  "not_owner": "You are not the owner of this story",
+  "story_private": "This story is private",
+  "empty_story": "Story must contain text, an image, or both",
+  "media_required": "An image is required for an image story",
+  "type_mismatch": "Text story cannot include an uploaded image",
+  "content_too_long": "Story text must be at most {{max}} characters",
+  "max_mentions": "A story can mention at most {{max}} users",
+  "invalid_background_color": "Background color must be a valid hex color (e.g. #1e293b)",
+  "already_deleted": "Story is already deleted",
+  "blocked_access": "You cannot view or interact with this story"
+}

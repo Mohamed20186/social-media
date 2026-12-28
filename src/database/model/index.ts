@@ -10,3 +10,7 @@ export { Reaction } from "./reaction.model";
 export type { ReactionDocument } from "./reaction.model";
 export { Comment } from "./comment.model";
 export type { CommentDocument } from "./comment.model";
+export { Story } from "./story.model";
+export type { StoryDocument } from "./story.model";
+export { StoryView } from "./story-view.model";
+export type { StoryViewDocument } from "./story-view.model";

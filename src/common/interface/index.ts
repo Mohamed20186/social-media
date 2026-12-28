@@ -14,3 +14,11 @@ export type {
   IReactionsSummary,
 } from "./reaction.interface";
 export type { IComment, ICommentDocument } from "./comment.interface";
+export type {
+  IStory,
+  IStoryDocument,
+  IStoryMedia,
+  IStoryView,
+  IStoryViewDocument,
+  StoryType,
+} from "./story.interface";

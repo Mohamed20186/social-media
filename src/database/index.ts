@@ -4,6 +4,8 @@ export {
   Notification,
   Post,
   Reaction,
+  Story,
+  StoryView,
   User,
   buildFriendshipPairKey,
 } from "./model";
@@ -13,5 +15,7 @@ export type {
   NotificationDocument,
   PostDocument,
   ReactionDocument,
+  StoryDocument,
+  StoryViewDocument,
   UserDocument,
 } from "./model";

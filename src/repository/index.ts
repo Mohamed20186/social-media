@@ -21,3 +21,8 @@ export type {
 } from "./reaction.repository";
 export { COMMENT_USER_SELECT, commentRepository } from "./comment.repository";
 export type { CommentSortOption } from "./comment.repository";
+export {
+  STORY_PUBLIC_USER_SELECT,
+  storyRepository,
+} from "./story.repository";
+export type { StoryTrayVisibilityContext } from "./story.repository";

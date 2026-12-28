@@ -11,6 +11,7 @@ import enFollow from '../locales/en/follow.json';
 import enNotification from '../locales/en/notification.json';
 import enMessage from '../locales/en/message.json';
 import enUpload from '../locales/en/upload.json';
+import enStory from '../locales/en/story.json';
 
 import arCommon from '../locales/ar/common.json';
 import arErrors from '../locales/ar/errors.json';
@@ -23,6 +24,7 @@ import arFollow from '../locales/ar/follow.json';
 import arNotification from '../locales/ar/notification.json';
 import arMessage from '../locales/ar/message.json';
 import arUpload from '../locales/ar/upload.json';
+import arStory from '../locales/ar/story.json';
 
 const resources = {
     en: {
@@ -36,7 +38,8 @@ const resources = {
         follow: enFollow,
         notification: enNotification,
         message: enMessage,
-        upload: enUpload
+        upload: enUpload,
+        story: enStory
     },
     ar: {
         common: arCommon,
@@ -49,7 +52,8 @@ const resources = {
         follow: arFollow,
         notification: arNotification,
         message: arMessage,
-        upload: arUpload
+        upload: arUpload,
+        story: arStory
     }
 }
 
@@ -62,7 +66,7 @@ i18next.init({
     defaultNS: 'common',
     ns: [
         'common', 'errors', 'validation', 'auth', 'user', 'post',
-        'comment', 'follow', 'notification', 'message', 'upload',
+        'comment', 'follow', 'notification', 'message', 'upload', 'story',
     ],
     interpolation: { escapeValue: false },
 })

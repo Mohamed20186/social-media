@@ -4,3 +4,4 @@ export * from "./post";
 export * from "./notification";
 export * from "./reaction";
 export * from "./comment";
+export * from "./story";
